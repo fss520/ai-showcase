@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="x1WSpDziOiD574nZPBn3gN">
+<head data-page-node-id="AgGrVABBALja1F5gi3jb7p">
+<meta charset="UTF-8" data-page-node-id="sUsHKXSuFETk5xPd8CgWYU">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="vpE7fyRkDgzK8PGbiUYBKq">
+<title>「在职」表数据一致性核对报告</title>
+<style>
+  :root { --bg:#f7f8fa; --card:#ffffff; --ink:#1f2329; --sub:#6b7280; --line:#e5e7eb; --red:#d64545; --amber:#b97a00; --blue:#2563eb; --green:#1a8f5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+  .wrap { max-width:960px; margin:0 auto; padding:32px 20px 60px; }
+  h1 { font-size:22px; margin:0 0 4px; }
+  .meta { color:var(--sub); font-size:13px; margin-bottom:24px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px 24px; margin-bottom:18px; }
+  h2 { font-size:16px; margin:0 0 14px; padding-left:10px; border-left:4px solid var(--blue); }
+  .stat-row { display:flex; gap:14px; flex-wrap:wrap; }
+  .stat { flex:1; min-width:150px; border:1px solid var(--line); border-radius:10px; padding:14px 16px; text-align:center; }
+  .stat .num { font-size:28px; font-weight:700; }
+  .stat .lbl { font-size:12px; color:var(--sub); margin-top:2px; }
+  .ok .num { color:var(--green); }
+  .warn .num { color:var(--amber); }
+  .bad .num { color:var(--red); }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th,td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f3f6; font-weight:600; }
+  .tag { display:inline-block; font-size:11px; padding:1px 8px; border-radius:10px; margin:1px 0; white-space:nowrap; }
+  .t-red { background:#fdecec; color:var(--red); }
+  .t-amber { background:#fdf3e0; color:var(--amber); }
+  .old { color:var(--sub); text-decoration:line-through; }
+  .new { color:var(--red); font-weight:600; }
+  .arrow { color:var(--sub); margin:0 6px; }
+  .note { background:#f0f7ff; border:1px solid #cfe3fb; border-radius:10px; padding:12px 16px; font-size:13px; color:#1e4f8f; }
+  .note b { color:#0b3a75; }
+</style>
+</head>
+<body data-page-node-id="3v7e5uQCDOi12UPDsV8HzJ">
+<div class="wrap" data-page-node-id="AFYZZkxGlGKx1pCi28KNL0">
+  <h1 data-page-node-id="3Irgx2sEosAcC77WpHyVCH">「在职」表数据一致性核对报告</h1>
+  <div class="meta" data-page-node-id="JhMMAC9mPxMJA3px0eAjVO">
+    基准表：在线表格（docs.qq.com/sheet/DVFVqbmtwZGN6dkh0 · 子表「在职」）&nbsp;&nbsp;→&nbsp;&nbsp;
+    待核对：智能表格（docs.qq.com/smartsheet/DVHB0a1FDYnFmeURi · 子表「在职」）
+  </div>
+
+  <div class="card" data-page-node-id="Ry2cCwgzAMjbktKNJxwHGB">
+    <h2 data-page-node-id="OOuwQboljCcW11WPwZ9u0V">一、核对概况</h2>
+    <div class="stat-row" data-page-node-id="rShn63li9L4glDZ79E2mAU">
+      <div class="stat ok" data-page-node-id="14hcMadshBdo2AFLa6fGuC"><div class="num" data-page-node-id="fMFq64TO4UDH7iLFyKx1Ns">98</div><div class="lbl" data-page-node-id="D0Y4X3JDmfprfQGblDHqgC">源表在职人数</div></div>
+      <div class="stat ok" data-page-node-id="beULY2Cdmj3nzu3gA88jCu"><div class="num" data-page-node-id="HnVc8HAyBpLesmrpFkaacL">98</div><div class="lbl" data-page-node-id="wGGTDDcunO69GRQzVMPI9S">智能表在职人数</div></div>
+      <div class="stat ok" data-page-node-id="QuvgWyzrQZPRT8dvZfKKdW"><div class="num" data-page-node-id="RgAPT17omu4OvkxfFjSMOI">0</div><div class="lbl" data-page-node-id="PApVpUbjWVGCQOT3VfjZlf">源表独有（智能表缺）</div></div>
+      <div class="stat warn" data-page-node-id="Db1tLrehEmmyMxBIlmb6da"><div class="num" data-page-node-id="edzId7YQceXEP0ixCv4zYE">1</div><div class="lbl" data-page-node-id="AoGgRJWib5Mt1hfCSZX3Lx">智能表多出空记录</div></div>
+      <div class="stat bad" data-page-node-id="HsN18gBcxNQm0Ugh34ESiX"><div class="num" data-page-node-id="Nic1HIvSJPnUCCzgTreEOE">25</div><div class="lbl" data-page-node-id="lIGUnNvYZv0rAfPaEQ3loc">字段级差异</div></div>
+    </div>
+    <p style="margin:16px 0 0;color:var(--sub);font-size:13px;" data-page-node-id="DazFNhiLf676CAUFnhIB60">
+      人员层面 <b style="color:var(--green)" data-page-node-id="RIYv8p3FDDZLEfnRbwS94b">98/98 全部对齐</b>（按工号匹配）。除下述差异外，部门、组、岗位、员工姓名、汇报对象、性别、入职时间、状态、月薪、职级、旧职级、用工性质、身份证号、劳动关系主体、签署次数、年龄、离职、工位、是否通过考试、备注、MBTI、简历来源等字段<b data-page-node-id="haASh1tjTeubH9ifw28GWG">全部一致</b>。
+    </p>
+  </div>
+
+  <div class="card" data-page-node-id="XToPPnQz9d4cLUq5emseIn">
+    <h2 data-page-node-id="nUpnKLslJVKaN3bSJ6324f">二、差异汇总（6 类 · 25 处）</h2>
+    <table data-page-node-id="5OcfhveeePRwVYMzfzn9Lt">
+      <tr data-page-node-id="NSft6vpuGr06t9cCFoHfn4"><th style="width:180px" data-page-node-id="WS8LwE6NFFIwugoRF5lLVS">差异类型</th><th style="width:60px" data-page-node-id="57EBgibofFMZECS68tDvs0">数量</th><th data-page-node-id="X0RyTgxRM5C6sjncWCWsoS">说明</th></tr>
+      <tr data-page-node-id="FsN3KAmlcxatGGBD6LEtRF"><td data-page-node-id="Rv7MaduBB78TsLUSMhGYVc"><span class="tag t-red" data-page-node-id="DCvQHWkDQU2qK2L46sks8O">出生年月 +1 天</span></td><td data-page-node-id="S8p8rBFk4qHy4zm91FsfpF">11 处</td><td data-page-node-id="erqFYBp2mUvgoNqDjgQgvS">智能表日期比源表（身份证提取值）晚 1 天，疑似导入时区/日期偏移错误</td></tr>
+      <tr data-page-node-id="ZWMHaBlCHcXZ3mTt4aUHSp"><td data-page-node-id="qPaMIQMCWsJiutWTeJF85B"><span class="tag t-amber" data-page-node-id="pBL1C7D5rnuEzNKlukNchk">简历附件缺失</span></td><td data-page-node-id="sblMCIZeqFo9DEQJUjZQFL">7 处</td><td data-page-node-id="NJElJbDpDynSk36psISPo0">源表有简历文件名，智能表「简历」字段为空</td></tr>
+      <tr data-page-node-id="IIGlcB2TW9OpSFgLty6FAD"><td data-page-node-id="5nzUMU59mgE7Cpbth3POgh"><span class="tag t-amber" data-page-node-id="fs9oOqPIzYqI5spqCFaEa5">转正日期为空</span></td><td data-page-node-id="Bd2GxIsiBgA4DFmMuGstIw">2 处</td><td data-page-node-id="1rP60TDjrkQYnGwuflkVrG">源表有转正日期，智能表为「/」（空）</td></tr>
+      <tr data-page-node-id="miBcWsfEmJ5FaKM7wEekU6"><td data-page-node-id="FPprgQI3tSmwxk5zQcGjP0"><span class="tag t-red" data-page-node-id="usjbOdpDnEY8QY7VFO8MHr">合同开始时间不符</span></td><td data-page-node-id="KwtGFkzW5coPMkEdrjrweg">2 处</td><td data-page-node-id="nQLGmRYErykstHXq3snKFp">袁征差 3 年；孙雨萱被填成入职日期</td></tr>
+      <tr data-page-node-id="vEabpJ3O07JZUePDwiY3R8"><td data-page-node-id="Vii5uLkdFQTMYfZjoSfppG"><span class="tag t-red" data-page-node-id="F3HjIcQkSRU8f5MxDKmZc9">合同结束时间不符</span></td><td data-page-node-id="Kw8jyEp7ZcKTfESEKdhDQT">2 处</td><td data-page-node-id="R60RBTOWeZVD0hK8bfGtke">袁征差 5 年；孙雨萱与源表不一致</td></tr>
+      <tr data-page-node-id="gn2yGMuEJW0xXcOkiAmPIT"><td data-page-node-id="Nrg0aMD9TudZLH5KtszkpB"><span class="tag t-amber" data-page-node-id="z6zVL7Du5TgyTL7VQ2LWv2">面试作业缺失</span></td><td data-page-node-id="ZyqSAOJvZ49scrzIW8zXI2">1 处</td><td data-page-node-id="BdMsjLlJc2qKQU8vHl4q2C">郁寒源表有「郁寒-作业.jpg」，智能表为空</td></tr>
+    </table>
+  </div>
+
+  <div class="card" data-page-node-id="6bFSTXT1WHF7o0GIZeDYqG">
+    <h2 data-page-node-id="eo4q3OmlwaG58Lh0gSNGVF">三、差异明细</h2>
+    <table data-page-node-id="sv5m1W79HOCDWeF6uIhyBl">
+      <tr data-page-node-id="mkBTKtYgQTEryUbLSf8JTY"><th style="width:90px" data-page-node-id="VP9tVnnUGKU24lFgVsiIgS">工号</th><th style="width:90px" data-page-node-id="IS21ZHiE42JyZ2reV1D77R">姓名</th><th style="width:130px" data-page-node-id="uQXbWOIfxw8O1mGg0la9kz">字段</th><th data-page-node-id="i7nAWRonSWWOcHpt5Wh8dZ">源表值</th><th data-page-node-id="kFWsMdJ14219PWZO5JFvun">智能表值</th></tr>
+      <tr data-page-node-id="vW0XnjqayWYJf57Hi1BW2G"><td data-page-node-id="O5XZi5fBhof1SkPkLfzoH1">0455</td><td data-page-node-id="2tnPUDkERf77dmdBuAGnUn">耿艺宁</td><td data-page-node-id="YnlnNT0PWGpnS6wA47NNCm">出生年月</td><td data-page-node-id="FcX4p7hQGyUEjBEaMEYgsn">1996/11/20</td><td class="new" data-page-node-id="uwBM83lkupxms5cthN3uzd">1996/11/21</td></tr>
+      <tr data-page-node-id="CeRAEsmxoXATfjGniNs8Sr"><td data-page-node-id="EuKka3YReXYu7VAhFO2sWs">0455</td><td data-page-node-id="h7nFHXZkcpQxtloIujtqNu">耿艺宁</td><td data-page-node-id="pJGc1UG6Z8T0N6jsN4fqWh">简历</td><td data-page-node-id="LDtARIMO1pyV36q5tYEqgu">耿艺宁简历.pdf</td><td class="new" data-page-node-id="X42kfKxykv1DdZSnF4AUVM">（空）</td></tr>
+      <tr data-page-node-id="goxfZdWwXCCHVV6PpeHOxL"><td data-page-node-id="r2DuZ9trqBO59Iddx877CI">0420</td><td data-page-node-id="Gfqob5VplCoMZqGGWOH8Rb">黄梦梦</td><td data-page-node-id="SVZcJ9UcvlyNFKnRyitlag">简历</td><td data-page-node-id="zvnF8LtmdHbnveoptJIYCk">黄梦梦--2D动作特效设计.pdf</td><td class="new" data-page-node-id="lIiaBEuCqi8piEqjsTDNMS">（空）</td></tr>
+      <tr data-page-node-id="SYPHESKPz4be1sSdNPCxXM"><td data-page-node-id="Ts1uaVLzR7o8QLmBVcT6Ph">0430</td><td data-page-node-id="gD48PAD2CbD6Y9lVKvPbkt">陈存健</td><td data-page-node-id="HQ1USiqvVuSmuNIF4kV4PU">简历</td><td data-page-node-id="QlMfhtM4rZMtE5MvGuiRLr">娱工坊-U3D-陈存健.pdf</td><td class="new" data-page-node-id="o1CTpG1pyREQrLHzDYtVAC">（空）</td></tr>
+      <tr data-page-node-id="ITC5PuuEuG0eMHKvADLkxm"><td data-page-node-id="7jTxJBQ17xKSL2NPDUEsC5">0493</td><td data-page-node-id="EPKcfsdyIgjfdxhcHOnKUy">姜瀚</td><td data-page-node-id="UtxpD2krbA1ZaQHx6munNv">出生年月</td><td data-page-node-id="64joF0v3T2ahm47KN7PUZ1">2000/10/31</td><td class="new" data-page-node-id="RWzxBwgMkliRB0lyazflwm">2000/11/1</td></tr>
+      <tr data-page-node-id="Mw8zBRH9KipknC12bwfQRh"><td data-page-node-id="AtGknUlp111sqwPABfAGFB">0493</td><td data-page-node-id="W5TkczuxZ2AEbALFxOFePg">姜瀚</td><td data-page-node-id="sLwflUiSD16Fv5LIsa6Xqa">简历</td><td data-page-node-id="5xjwwqfwWPhvFoIAjEBc86">【unity游戏开发工程师_上海】姜瀚 23年应届生.pdf</td><td class="new" data-page-node-id="rasTCHTowm8CqpCMXGkazE">（空）</td></tr>
+      <tr data-page-node-id="nE1RtKmnf31iqnDSL1Jn8U"><td data-page-node-id="9Rigfdit2AYcxDQYJZ4Zn7">0804</td><td data-page-node-id="zZAIWVxGmlM9LHgwLnBSH6">朱家睿</td><td data-page-node-id="16kLxwdW43WSe04ANMccQ8">转正日期</td><td data-page-node-id="6P4fY0rCBo9fSN2PTs5wfM">2026/12/17</td><td class="new" data-page-node-id="MHb5hyyLJCiDb119NLvdpJ">/</td></tr>
+      <tr data-page-node-id="UGoDekKujFBfJavIlN8znQ"><td data-page-node-id="GBR3jFrhdgItCpBFBqo9Ph">0526</td><td data-page-node-id="sSqpR6uuPnmNWAq0C4C9bl">袁征</td><td data-page-node-id="YIda6aCkzSer49DfY5wuE7">合同开始时间</td><td data-page-node-id="3Zc0lEfDvFE64qp0BRtkM4">2023/8/14</td><td class="new" data-page-node-id="zo1OTCqbjKNWaC2YrCCyoS">2026/8/14</td></tr>
+      <tr data-page-node-id="N09erJqg9eYcJSVo8pf0oo"><td data-page-node-id="gmo5pPZe4U6DPx0wms53M7">0526</td><td data-page-node-id="DuQnGBdFVVWn5jxXzbDSvc">袁征</td><td data-page-node-id="hr9dk9CzCqidbkU5ZTJSZZ">合同结束时间</td><td data-page-node-id="y4dSFM368qzjAKFKYJtjFN">2026/8/13</td><td class="new" data-page-node-id="XbCxzy1oQDW4OWKWfM3nAy">2031/8/13</td></tr>
+      <tr data-page-node-id="yXCgYnXI8zZsXnopJlP66e"><td data-page-node-id="xGuVGZWNGBjrGD1AjGnrNH">0560</td><td data-page-node-id="zAkH3Dv0bmYdffHbN3vhAn">奚学智</td><td data-page-node-id="NWAYD8o5EfXiANZMAkM1gq">出生年月</td><td data-page-node-id="qTmEjPF01Jc4MQ7I5L29uw">1996/9/9</td><td class="new" data-page-node-id="6O16mTI4Ox0v0e7V2A6hmC">1996/9/10</td></tr>
+      <tr data-page-node-id="z9sr1WNABLknlnWCB7lv6B"><td data-page-node-id="ngxuYKACJbieM3F5o7Gaw7">0396</td><td data-page-node-id="9m3DN8IEebiAuoGqrYpua9">郁寒</td><td data-page-node-id="TMCsMvm1SjrgBbkua6hy6M">简历</td><td data-page-node-id="7kBy84fPFXlVImGmfqpQAm">假面—主策划—郁寒—20221201 —司格咨询.docx</td><td class="new" data-page-node-id="rLD2V9mVdU1oufq8SIHSku">（空）</td></tr>
+      <tr data-page-node-id="B5FlasIqRBOTuHgzDDX8Au"><td data-page-node-id="dtrr8vDVX3WYjNP2lVqSj2">0396</td><td data-page-node-id="jfU2PAzjBVb9qyLQNBx6JK">郁寒</td><td data-page-node-id="Ptmrsw3fHCtEpq9K7NoRBu">面试作业</td><td data-page-node-id="l2NZqFm2aDRxcM2W9bu16L">郁寒-作业.jpg</td><td class="new" data-page-node-id="DUPcRvMLljnIQlEo1dpaXG">（空）</td></tr>
+      <tr data-page-node-id="zUXR5zpqS0QF1EBU7jMUFz"><td data-page-node-id="2FVKLK2SoxvVyQ4cUBOCc7">0452</td><td data-page-node-id="uXvBOV0Cciww6qLwHiSvqq">唐桢柯</td><td data-page-node-id="ABizRjs0DST7NABoOUuBdb">简历</td><td data-page-node-id="VQ7uOWGOUqBPwd06Ww7pAN">U3D简历_唐桢柯.pdf</td><td class="new" data-page-node-id="raMFMj3uO0Bxh2PxrAHLCN">（空）</td></tr>
+      <tr data-page-node-id="3iZpZ13vNhjLHOpIeR3w62"><td data-page-node-id="tilRooxG3BXWscBauxHAC9">0588</td><td data-page-node-id="2XrAUREGI7VPq9DbJZC7Bn">刘琰</td><td data-page-node-id="G6e5K7LHELwx72n0FPnxEt">出生年月</td><td data-page-node-id="rUCZNwnSsdfF51rxcLIV3l">2000/9/9</td><td class="new" data-page-node-id="PBjbAPsxyJzHEkwnL4UKTe">2000/9/10</td></tr>
+      <tr data-page-node-id="39LJZGIkN3di2FLXD716zk"><td data-page-node-id="4DXPVFpqbA9vCtKRyuaG6H">0621</td><td data-page-node-id="U1xIQw20V7TpcEMeOh5aQ3">倪炀</td><td data-page-node-id="IeeDcLxAw2ZOVqUJnzvDhD">出生年月</td><td data-page-node-id="8a6yoj7KD7waPMYt15IBIQ">1996/7/5</td><td class="new" data-page-node-id="I2yjqzwEHcjp2MskG6stdB">1996/7/6</td></tr>
+      <tr data-page-node-id="fY1tDUJeQUC3HDpBBDu4bt"><td data-page-node-id="UTT3u0KrOEiYTJbeLcDAbW">0413</td><td data-page-node-id="Fu5XDoco1LWunHEF9QL8BT">颜堃</td><td data-page-node-id="vSMpdqOfH6Uc9KilTRbVnB">出生年月</td><td data-page-node-id="Ha30mB7LR99qQlKC76lHtl">1984/6/17</td><td class="new" data-page-node-id="XsA0Ap5yaOD8r0FS8EdqCj">1984/6/18</td></tr>
+      <tr data-page-node-id="CwCZD5mdqkaLx5zIkjLuRC"><td data-page-node-id="aB1woa9H8yhSvT1Ds4djdS">0450</td><td data-page-node-id="JM1MqELsFRv7Tb9u0PE3RB">龚佳敏</td><td data-page-node-id="SSnH8kHcyCrroYfHDGFjF1">出生年月</td><td data-page-node-id="VOOUfaG0IWGTBiJE2tMICy">2000/5/10</td><td class="new" data-page-node-id="cV38MHjEKi2Ef4RFOKsCuh">2000/5/11</td></tr>
+      <tr data-page-node-id="MLzRerRHAFYdDNO7WhclXo"><td data-page-node-id="zgJBHsPRq1UrAlw8pcQiVJ">0608</td><td data-page-node-id="3vOkdUYGRfEmPqvJXRe3oM">胡超</td><td data-page-node-id="mam5z4vP0GlWfJywNRgVTx">出生年月</td><td data-page-node-id="DZAF7R1sRH4TgEPTtBLCxw">1988/11/17</td><td class="new" data-page-node-id="COgQbNVdgNuQxqs7HmC2kX">1988/11/18</td></tr>
+      <tr data-page-node-id="Fk6rxqmcE6fodihNZ3SbnK"><td data-page-node-id="6fMbC7oyc55ylLlOvHRIpV">0491</td><td data-page-node-id="MAWY2CfiUhbR88XCoWOfSI">张威</td><td data-page-node-id="lBYkXiSl8HWdsuQHmYXfHk">简历</td><td data-page-node-id="6kzY6LVCtbNVdxFQQQ3crq">张威-U3D主程&nbsp;&nbsp;11年.pdf</td><td class="new" data-page-node-id="VfEzxrJnahs28B9deuZF7y">（空）</td></tr>
+      <tr data-page-node-id="tLqbBh8IC3lqYVKkWmvWya"><td data-page-node-id="tNrrOPIqJxTyAFQTQP2lMu">0611</td><td data-page-node-id="leGmu76BxmzFHLdKt8APBM">邢蜜梓</td><td data-page-node-id="0YgMRU9P0bFM52xdXoFCvH">出生年月</td><td data-page-node-id="zmb5PDaHubGzG3D0R7CNS3">1996/10/11</td><td class="new" data-page-node-id="2FEzf9Lrb5UrDjboLClFqk">1996/10/12</td></tr>
+      <tr data-page-node-id="S9cAvIr9O5pnWDof5ddGCP"><td data-page-node-id="2ovJy9WNqNodkQOSFCa1NH">0643</td><td data-page-node-id="ceefubEDBBTXNaCyFdZUUu">宁虹雨</td><td data-page-node-id="Cs48pESkN8BxpSR9ad0G1N">出生年月</td><td data-page-node-id="2MTDaYRPbnRJ79a1F5ACxw">1996/9/27</td><td class="new" data-page-node-id="8HNfjHmOg6wFRn41UTolLq">1996/9/28</td></tr>
+      <tr data-page-node-id="VeaKt4jtLEv5Qm1HNjRHKV"><td data-page-node-id="ITHJJpLFaUHlKkLQh4uI5Y">0731</td><td data-page-node-id="Ou1DbYoziWBq6rIheMRbyF">伍坤强</td><td data-page-node-id="2UvQA68hiAgtIa7wiGnzGF">出生年月</td><td data-page-node-id="YrcxYFvoNGl7WRopjkOpLQ">2000/12/9</td><td class="new" data-page-node-id="Gw6DTYeK6V9wwDa0ph3eVF">2000/12/10</td></tr>
+      <tr data-page-node-id="b56hdlicH9TQVdc79oj4QR"><td data-page-node-id="Omv5DbLLWECXFm2YrLTlag">0783</td><td data-page-node-id="s1Relcruw51nnGzN1OPn9R">孙雨萱</td><td data-page-node-id="HjBSByHHizt2WTm7jqjNFO">转正日期</td><td data-page-node-id="CgR7fFfginxn6ji6eUvqvi">2026/12/31</td><td class="new" data-page-node-id="vEsPnpBTDyjhic9RAz7AOo">/</td></tr>
+      <tr data-page-node-id="WcE7cXBqn9Pn2WknojtWF6"><td data-page-node-id="TRONQbAnPvrulxQBndkWh7">0783</td><td data-page-node-id="GUFatnqaISAwPmQ6ljRu2k">孙雨萱</td><td data-page-node-id="Deu0SGiJEbpSNwb7Cg8EHA">合同开始时间</td><td data-page-node-id="3HlCuaovrqBGXP1tlIfDvV">2026/7/1</td><td class="new" data-page-node-id="XiSfMFnb8eITv8t6pV05sn">2026/2/27</td></tr>
+      <tr data-page-node-id="Q80lwKLwvG0bDahRnfMpij"><td data-page-node-id="9pVmhAYLUGbyHuBtwrmqGq">0783</td><td data-page-node-id="iYkxPyqzyZLOwf6eoaODmx">孙雨萱</td><td data-page-node-id="VmAB29bpEfci2p9APZTF9t">合同结束时间</td><td data-page-node-id="iAhQMSWCuwTzviRhBUDjhZ">2029/6/30</td><td class="new" data-page-node-id="wk1j3TCQzpbDQ1EGZo6wG0">2026/6/30</td></tr>
+    </table>
+  </div>
+
+  <div class="card note" data-page-node-id="GsaQzNAuNW8SDimbYQUNnz">
+    <b data-page-node-id="wuUk5tfu9i9KYkvZg4N65E">说明：</b>① 「出生年月 +1 天」共 11 人，智能表日期统一比源表（身份证提取值）晚一天，为系统性的日期偏移问题，建议批量修正。
+    ② 「简历 / 面试作业」为附件类字段，导入智能表时附件内容未带入，仅文件名/附件丢失。
+    ③ 袁征、孙雨萱两人的合同起止时间与源表明显不符，建议人工复核（袁征疑为合同续签后源表未更新或反向）。
+    ④ 智能表另含 1 条<b data-page-node-id="wF4QdDe670ua5BDXut5udo">工号为空的空记录</b>，属脏数据，建议清理。
+  </div>
+</div>
+</body>
+</html>

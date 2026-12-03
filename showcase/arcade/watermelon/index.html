@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>合成大西瓜 · Merge Fruits</title>
+<link rel="icon" type="image/png" href="assets/row.png">
+<style>
+  :root {
+    --bg1: #12200f;
+    --bg2: #2e6b2c;
+    --bg3: #79c257;
+    --accent: #ffe28a;
+    --text: #ffffff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: radial-gradient(ellipse at 50% 0%, var(--bg3) 0%, var(--bg2) 40%, var(--bg1) 100%);
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    user-select: none;
+  }
+  .stage {
+    position: relative;
+    width: min(100vw, 440px);
+    height: min(100vh, 800px);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px; padding: 6px 0;
+  }
+  .title {
+    font-size: 20px; font-weight: 800; letter-spacing: 2px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.45);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .title img { width: 30px; height: 30px; border-radius: 50%; }
+  .hint { font-size: 12px; opacity: .8; }
+  .game-wrap {
+    position: relative;
+    width: 400px; height: 640px;
+    background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(0,0,0,.28));
+    border: 2px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    box-shadow: 0 18px 48px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.05);
+    overflow: hidden;
+  }
+  canvas { display: block; width: 100%; height: 100%; cursor: crosshair; }
+  .overlay {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+    background: rgba(10, 18, 8, .84);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 10; text-align: center; padding: 24px;
+  }
+  .overlay.hidden { display: none; }
+  .overlay h1 { font-size: 34px; letter-spacing: 4px; }
+  .overlay h2 { font-size: 24px; }
+  .overlay p { font-size: 14px; opacity: .85; max-width: 300px; line-height: 1.6; }
+  .btn {
+    border: 0; cursor: pointer; padding: 12px 28px;
+    font-size: 16px; font-weight: 700; color: #173a11;
+    background: linear-gradient(180deg, #c9ff9e 0%, #6fd84f 100%);
+    border-radius: 999px; box-shadow: 0 6px 16px rgba(90,220,80,.4);
+    transition: transform .12s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; font-size: 12px; opacity: .8; margin-top: 6px; }
+  .keys span { background: rgba(255,255,255,.12); padding: 4px 10px; border-radius: 999px; }
+  .chain {
+    display: flex; align-items: flex-end; justify-content: center; gap: 2px;
+    max-width: 360px; flex-wrap: wrap; margin: 4px 0;
+  }
+  .chain .f { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 9px; opacity: .9; }
+  .chain .f img { border-radius: 50%; }
+  .score-tag {
+    position: absolute; top: 8px; left: 12px; right: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 5; font-size: 13px; pointer-events: none;
+    text-shadow: 0 1px 3px rgba(0,0,0,.6);
+  }
+  .score-tag .pill { background: rgba(0,0,0,.4); padding: 4px 10px; border-radius: 999px; }
+  .footer { font-size: 11px; opacity: .55; }
+  @media (max-height: 720px) {
+    .title { font-size: 16px; }
+    .hint { display: none; }
+    .chain { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="title"><img src="assets/row.png" alt=""><span>合成大西瓜 · Merge Fruits</span></div>
+  <div class="hint">移动鼠标瞄准掉落位置 · 点击释放 · 相同角色相碰会合成更大的</div>
+  <div class="game-wrap" id="gameWrap">
+    <canvas id="cv" width="400" height="640"></canvas>
+    <div class="score-tag">
+      <span class="pill" id="scorePill">分数 0</span>
+      <span class="pill" id="bestPill">最高 0</span>
+    </div>
+    <div class="overlay" id="startOverlay">
+      <h1>合成大西瓜</h1>
+      <p>相同角色碰在一起会合成更高一级的角色。<br>一路合成到最大的「龙猫」，再合成一次就会消失并加 200 分。<br>角色堆到顶部线就结束啦！</p>
+      <div class="chain" id="chain"></div>
+      <button class="btn" id="startBtn">开始游戏</button>
+      <div class="keys">
+        <span>🖱️ 移动瞄准</span>
+        <span>👆 点击释放</span>
+        <span>R 重开</span>
+      </div>
+    </div>
+    <div class="overlay hidden" id="overOverlay">
+      <h2 id="overTitle">游戏结束</h2>
+      <p id="overDesc">堆到顶啦~</p>
+      <p style="font-size:18px;opacity:1;">最终分数：<span id="finalScore" style="color:#ffe28a;font-weight:800;">0</span></p>
+      <button class="btn" id="restartBtn">再来一局</button>
+    </div>
+  </div>
+  <div class="footer">11 个角色进化链 · 纯 HTML5 物理合成游戏</div>
+</div>
+
+<script>
+/* ============================================================
+   合成大西瓜 - 物理合成游戏
+   ============================================================ */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const W = cv.width, H = cv.height;
+
+/* 容器边界 */
+const WALL = { left: 12, right: W - 12, top: 118, bottom: H - 14 };
+const DEATH_Y = WALL.top + 26;   // 死亡线
+const DROP_Y = WALL.top - 44;    // 掉落水果悬浮高度
+
+/* 水果进化链 (从小到大) */
+const FRUITS = [
+  { key: 'white',   r: 16, label: '白蝶',   color: '#e8e8ff' },
+  { key: 'red',     r: 19, label: '红丸',   color: '#ff6b7a' },
+  { key: 'blue',    r: 23, label: '蓝怪',   color: '#5dc4ff' },
+  { key: 'purple',  r: 28, label: '紫笑',   color: '#c084ff' },
+  { key: 'yellow',  r: 33, label: '黄晶',   color: '#ffd766' },
+  { key: 'orange',  r: 40, label: '橙水',   color: '#ff9c4a' },
+  { key: 'bomb',    r: 48, label: '章鱼',   color: '#ff5a4a' },
+  { key: 'fire',    r: 58, label: '恶魔',   color: '#ff9a3c' },
+  { key: 'clear',   r: 70, label: '凶球',   color: '#a86bff' },
+  { key: 'rainbow', r: 82, label: '长耳',   color: '#ffd700' },
+  { key: 'row',     r: 84, label: '龙猫',   color: '#8fd8b0' },
+];
+const MAX_LEVEL = FRUITS.length - 1;
+const DROP_RANGE = 5;   // 掉落前 5 级 (0..4)
+
+const GRAVITY = 1500;        // px/s^2
+const RESTITUTION = 0.28;    // 恢复系数
+const WALL_FRICTION = 0.4;   // 墙壁摩擦
+const AIR_DAMP = 0.9995;     // 空气阻尼
+const MERGE_DIST_RATIO = 1.02;   // 合成阈值: 距离 ≤ 半径和×此值就合成
+
+/* 资源 */
+const assets = {};
+function loadAssets() {
+  const list = FRUITS.map(f => f.key);
+  return Promise.all(list.map(k => new Promise(res => {
+    const img = new Image();
+    img.onload = () => { assets[k] = img; res(); };
+    img.onerror = () => res();
+    img.src = `assets/${k}.png`;
+  })));
+}
+
+/* 状态 */
+let fruits = [];           // 已掉落的水果 {level, x, y, vx, vy, r, scale, spawnT}
+let current = null;         // 当前待掉落 {level}
+let nextLevel = null;
+let dropX = W / 2;          // 瞄准 x
+let score = 0;
+let best = 0;
+let state = 'menu';
+let overTimer = 0;
+let popEffects = [];        // 合成缩放动画 {x, y, level, t}
+let particles = [];         // 粒子
+let lastTime = 0;
+let canDrop = true;
+let dropCooldown = 0;
+let gameTime = 0;
+
+/* 工具 */
+const rand = (a, b) => a + Math.random() * (b - a);
+function randDropLevel() { return Math.floor(Math.random() * DROP_RANGE); }
+function fruitRadius(level) { return FRUITS[level].r; }
+
+/* 持久化最高分 */
+try { best = Number(localStorage.getItem('merge_best') || 0); } catch (e) {}
+document.getElementById('bestPill').textContent = `最高 ${best}`;
+
+/* 生成水果 */
+function spawnFruit(level, x, y, vx = 0, vy = 0, scale = 1) {
+  return {
+    level, x, y, vx, vy,
+    r: fruitRadius(level),
+    scale,
+    spawnT: gameTime,
+  };
+}
+
+function reset() {
+  fruits = [];
+  popEffects = [];
+  particles = [];
+  score = 0;
+  gameTime = 0;
+  overTimer = 0;
+  canDrop = true;
+  dropCooldown = 0;
+  newDrop();
+  document.getElementById('scorePill').textContent = '分数 0';
+}
+
+function newDrop() {
+  current = { level: nextLevel !== null ? nextLevel : randDropLevel() };
+  nextLevel = randDropLevel();
+  dropX = W / 2;
+}
+
+/* ---------- 物理 ---------- */
+function physicsStep(dt) {
+  // 重力 + 阻尼 + 积分
+  for (const f of fruits) {
+    f.vy += GRAVITY * dt;
+    f.vx *= AIR_DAMP;
+    f.vy *= AIR_DAMP;
+    f.x += f.vx * dt;
+    f.y += f.vy * dt;
+  }
+  // 边界碰撞 (多迭代)
+  for (let iter = 0; iter < 6; iter++) {
+    for (const f of fruits) {
+      if (f.x - f.r < WALL.left) {
+        f.x = WALL.left + f.r;
+        if (f.vx < 0) f.vx = -f.vx * RESTITUTION;
+      } else if (f.x + f.r > WALL.right) {
+        f.x = WALL.right - f.r;
+        if (f.vx > 0) f.vx = -f.vx * RESTITUTION;
+      }
+      if (f.y + f.r > WALL.bottom) {
+        f.y = WALL.bottom - f.r;
+        if (f.vy > 0) {
+          f.vy = -f.vy * RESTITUTION;
+          f.vx *= (1 - WALL_FRICTION * dt * 10);
+        }
+      }
+      if (f.y - f.r < WALL.top) {
+        f.y = WALL.top + f.r;
+        if (f.vy < 0) f.vy = -f.vy * RESTITUTION;
+      }
+    }
+    // 圆-圆碰撞
+    for (let i = 0; i < fruits.length; i++) {
+      for (let j = i + 1; j < fruits.length; j++) {
+        const a = fruits[i], b = fruits[j];
+        const dx = b.x - a.x, dy = b.y - a.y;
+        const minD = a.r + b.r;
+        const distSq = dx * dx + dy * dy;
+        if (distSq >= minD * minD) continue;
+        let nx, ny, dist;
+        if (distSq === 0) {
+          // 完全重叠: 随机方向分离, 避免永久穿透
+          const ang = rand(0, Math.PI * 2);
+          nx = Math.cos(ang); ny = Math.sin(ang);
+          dist = 0;
+        } else {
+          dist = Math.sqrt(distSq);
+          nx = dx / dist; ny = dy / dist;
+        }
+        const overlap = minD - dist;
+        a.x -= nx * overlap / 2; a.y -= ny * overlap / 2;
+        b.x += nx * overlap / 2; b.y += ny * overlap / 2;
+        const relVn = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+        if (relVn < 0) {
+          const imp = -(1 + RESTITUTION) * relVn / 2;
+          a.vx -= imp * nx; a.vy -= imp * ny;
+          b.vx += imp * nx; b.vy += imp * ny;
+        }
+      }
+    }
+  }
+}
+
+/* ---------- 合成 ---------- */
+function resolveMerges() {
+  const merged = new Set();
+  const newFruits = [];
+  let gained = 0;
+
+  for (let i = 0; i < fruits.length; i++) {
+    if (merged.has(i)) continue;
+    for (let j = i + 1; j < fruits.length; j++) {
+      if (merged.has(j)) continue;
+      const a = fruits[i], b = fruits[j];
+      if (a.level !== b.level) continue;
+      const dx = b.x - a.x, dy = b.y - a.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > (a.r + b.r) * MERGE_DIST_RATIO) continue;
+      merged.add(i); merged.add(j);
+      const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      const mvx = (a.vx + b.vx) / 2, mvy = (a.vy + b.vy) / 2;
+      if (a.level < MAX_LEVEL) {
+        const nl = a.level + 1;
+        newFruits.push(spawnFruit(nl, mx, my, mvx, mvy, 0.35));
+        popEffects.push({ x: mx, y: my, level: nl, t: 0 });
+        gained += (nl + 1) * 5;
+        playPop(nl);
+      } else {
+        // 两个龙猫 → 消失 + 大加分
+        gained += 200;
+        popEffects.push({ x: mx, y: my, level: MAX_LEVEL, t: 0, vanish: true });
+        burst(mx, my, '#8fd8b0');
+        playPop(MAX_LEVEL, true);
+      }
+      break; // a 已合并，跳到下一个 i
+    }
+  }
+
+  if (merged.size > 0) {
+    fruits = fruits.filter((_, idx) => !merged.has(idx));
+    // 新水果与现存水果做一次重叠分离, 防止"吞掉"紧邻的水果
+    for (const nf of newFruits) {
+      for (const other of fruits) {
+        const dx = other.x - nf.x, dy = other.y - nf.y;
+        const minD = nf.r + other.r;
+        const d2 = dx * dx + dy * dy;
+        if (d2 >= minD * minD || d2 === 0) continue;
+        const d = Math.sqrt(d2);
+        const nx = dx / d, ny = dy / d;
+        const overlap = minD - d;
+        other.x += nx * overlap;
+        other.y += ny * overlap;
+      }
+    }
+    fruits.push(...newFruits);
+    if (gained > 0) addScore(gained);
+  }
+}
+
+function addScore(n) {
+  score += n;
+  document.getElementById('scorePill').textContent = `分数 ${score}`;
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem('merge_best', String(best)); } catch (e) {}
+    document.getElementById('bestPill').textContent = `最高 ${best}`;
+  }
+}
+
+/* ---------- 粒子 ---------- */
+function burst(x, y, color) {
+  for (let i = 0; i < 18; i++) {
+    const ang = rand(0, Math.PI * 2);
+    const sp = rand(60, 260);
+    particles.push({
+      x, y,
+      vx: Math.cos(ang) * sp,
+      vy: Math.sin(ang) * sp,
+      r: rand(2, 5),
+      color,
+      life: 1,
+      t: 0,
+    });
+  }
+}
+
+/* ---------- 音效 (Web Audio) ---------- */
+let audioCtx = null;
+function ensureAudio() {
+  if (!audioCtx) {
+    try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) {}
+  }
+}
+function playPop(level, big = false) {
+  if (!audioCtx) return;
+  try {
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sine';
+    const base = 220 + level * 60;
+    osc.frequency.setValueAtTime(base, t);
+    osc.frequency.exponentialRampToValueAtTime(base * (big ? 0.6 : 1.5), t + 0.12);
+    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.18);
+  } catch (e) {}
+}
+
+/* ---------- 游戏结束检测 ---------- */
+function checkGameOver(dt) {
+  let danger = false;
+  for (const f of fruits) {
+    if (f.y - f.r < DEATH_Y && gameTime - f.spawnT > 0.5) {
+      danger = true;
+      break;
+    }
+  }
+  if (danger) {
+    overTimer += dt;
+    if (overTimer > 1.1) triggerGameOver();
+  } else {
+    overTimer = 0;
+  }
+}
+
+function triggerGameOver() {
+  if (state !== 'play') return;
+  state = 'over';
+  document.getElementById('overTitle').textContent = '游戏结束';
+  document.getElementById('overDesc').textContent = '角色堆到顶啦~';
+  document.getElementById('finalScore').textContent = score;
+  document.getElementById('overOverlay').classList.remove('hidden');
+}
+
+/* ---------- 渲染 ---------- */
+function drawFruit(f) {
+  const level = f.level;
+  const meta = FRUITS[level];
+  const r = f.r * f.scale;
+  ctx.save();
+  const img = assets[meta.key];
+  if (img) {
+    ctx.drawImage(img, f.x - r, f.y - r, r * 2, r * 2);
+  } else {
+    ctx.fillStyle = meta.color;
+    ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function render() {
+  ctx.clearRect(0, 0, W, H);
+  // 背景
+  const bg = ctx.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, 'rgba(255,255,255,0.10)');
+  bg.addColorStop(1, 'rgba(0,0,0,0.30)');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // 容器
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+  ctx.lineWidth = 2;
+  roundRect(WALL.left, WALL.top, WALL.right - WALL.left, WALL.bottom - WALL.top, 10);
+  ctx.stroke();
+  ctx.restore();
+
+  // 死亡线
+  ctx.save();
+  ctx.strokeStyle = 'rgba(255, 90, 90, 0.4)';
+  ctx.setLineDash([6, 6]);
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(WALL.left, DEATH_Y);
+  ctx.lineTo(WALL.right, DEATH_Y);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  // 水果 (按 y 排序: 下方后画, 保证堆叠前后关系正确)
+  const sorted = [...fruits].sort((a, b) => a.y - b.y);
+  for (const f of sorted) drawFruit(f);
+
+  // 当前待掉落水果
+  if (current && state === 'play') {
+    const meta = FRUITS[current.level];
+    const r = meta.r;
+    ctx.save();
+    ctx.globalAlpha = 0.9;
+    const img = assets[meta.key];
+    if (img) ctx.drawImage(img, dropX - r, DROP_Y - r, r * 2, r * 2);
+    ctx.restore();
+    // 竖直虚线
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,255,255,0.25)';
+    ctx.setLineDash([3, 5]);
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(dropX, DROP_Y + r);
+    ctx.lineTo(dropX, WALL.bottom - 4);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  // 合成缩放动画
+  for (const p of popEffects) {
+    const s = 0.35 + p.t * 0.65 * (p.vanish ? 2 : 1);
+    const alpha = p.vanish ? Math.max(0, 1 - p.t * 1.5) : 1;
+    const meta = FRUITS[p.level];
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    const r = meta.r * Math.min(1, s);
+    const img = assets[meta.key];
+    if (img) ctx.drawImage(img, p.x - r, p.y - r, r * 2, r * 2);
+    ctx.restore();
+  }
+
+  // 粒子
+  for (const p of particles) {
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, p.life);
+    ctx.fillStyle = p.color;
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
+
+  // 下一个水果预览
+  if (nextLevel !== null && state === 'play') {
+    const meta = FRUITS[nextLevel];
+    const r = meta.r;
+    const px = WALL.right + 6, py = WALL.top + 30;
+    ctx.save();
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    roundRect(WALL.right - 40, WALL.top - 4, 44, 60, 8);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.font = 'bold 10px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('下一个', WALL.right - 18, WALL.top + 8);
+    const sr = Math.min(16, r);
+    const img = assets[meta.key];
+    if (img) ctx.drawImage(img, WALL.right - 18 - sr, WALL.top + 38 - sr, sr * 2, sr * 2);
+    ctx.restore();
+  }
+}
+
+function roundRect(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* ---------- 主循环 ---------- */
+const FIXED_DT = 1 / 120;
+let accum = 0;
+
+function update(frameDt) {
+  if (state !== 'play') return;
+  gameTime += frameDt;
+  if (dropCooldown > 0) dropCooldown -= frameDt;
+
+  accum += frameDt;
+  let steps = 0;
+  while (accum >= FIXED_DT && steps < 8) {
+    physicsStep(FIXED_DT);
+    resolveMerges();
+    accum -= FIXED_DT;
+    steps++;
+  }
+
+  // 动画
+  for (let i = popEffects.length - 1; i >= 0; i--) {
+    popEffects[i].t += frameDt * 2.2;
+    if (popEffects[i].t >= 1) popEffects.splice(i, 1);
+  }
+  // 合成生成的水果从 scale=0.35 长回到 1.0 (无此步会导致永久变小)
+  for (const f of fruits) {
+    if (f.scale < 1) f.scale = Math.min(1, f.scale + frameDt * 3.5);
+  }
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.t += frameDt;
+    p.x += p.vx * frameDt;
+    p.y += p.vy * frameDt;
+    p.vy += 400 * frameDt;
+    p.life -= frameDt * 1.6;
+    if (p.life <= 0) particles.splice(i, 1);
+  }
+
+  checkGameOver(frameDt);
+}
+
+function loop(t) {
+  const frameDt = Math.min(0.05, (t - lastTime) / 1000 || 0);
+  lastTime = t;
+  update(frameDt);
+  render();
+  requestAnimationFrame(loop);
+}
+
+/* ---------- 输入 ---------- */
+function posFromEvent(e) {
+  const rect = cv.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (cv.width / rect.width),
+    y: (e.clientY - rect.top) * (cv.height / rect.height),
+  };
+}
+function clampDropX(x) {
+  const meta = FRUITS[current.level];
+  return Math.max(WALL.left + meta.r, Math.min(WALL.right - meta.r, x));
+}
+
+cv.addEventListener('mousemove', e => {
+  if (state !== 'play') return;
+  const { x } = posFromEvent(e);
+  if (current) dropX = clampDropX(x);
+});
+cv.addEventListener('mousedown', e => {
+  if (state !== 'play') return;
+  ensureAudio();
+  if (!canDrop || dropCooldown > 0) return;
+  drop();
+});
+cv.addEventListener('touchstart', e => {
+  e.preventDefault();
+  ensureAudio();
+  const t = e.touches[0];
+  const { x } = posFromEvent(t);
+  if (state === 'play') {
+    if (current) dropX = clampDropX(x);
+    if (canDrop && dropCooldown <= 0) drop();
+  }
+}, { passive: false });
+cv.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  const { x } = posFromEvent(t);
+  if (state === 'play' && current) dropX = clampDropX(x);
+}, { passive: false });
+
+function drop() {
+  if (!current) return;
+  const meta = FRUITS[current.level];
+  const f = spawnFruit(current.level, dropX, DROP_Y, 0, 0, 1);
+  fruits.push(f);
+  playDrop();
+  newDrop();
+  dropCooldown = 0.35;
+  canDrop = false;
+  setTimeout(() => { canDrop = true; }, 60);
+}
+
+function playDrop() {
+  if (!audioCtx) return;
+  try {
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(160, t);
+    osc.frequency.exponentialRampToValueAtTime(80, t + 0.1);
+    gain.gain.setValueAtTime(0.12, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t); osc.stop(t + 0.14);
+  } catch (e) {}
+}
+
+window.addEventListener('keydown', e => {
+  if (e.key === 'r' || e.key === 'R') {
+    if (state === 'over') restart();
+  }
+});
+
+/* ---------- 开始/重开 ---------- */
+function startGame() {
+  document.getElementById('startOverlay').classList.add('hidden');
+  state = 'play';
+  reset();
+}
+function restart() {
+  document.getElementById('overOverlay').classList.add('hidden');
+  state = 'play';
+  reset();
+}
+document.getElementById('startBtn').addEventListener('click', () => {
+  ensureAudio();
+  startGame();
+});
+document.getElementById('restartBtn').addEventListener('click', () => {
+  restart();
+});
+
+/* ---------- 进化链图例 ---------- */
+function buildChain() {
+  const el = document.getElementById('chain');
+  el.innerHTML = FRUITS.map((f, i) => {
+    const s = Math.max(12, Math.min(30, f.r * 0.5));
+    return `<div class="f"><img src="assets/${f.key}.png" width="${s}" height="${s}"><span>${f.label}</span></div>`;
+  }).join('');
+}
+buildChain();
+
+/* ---------- 启动 ---------- */
+loadAssets().then(() => {
+  lastTime = performance.now();
+  requestAnimationFrame(loop);
+});
+</script>
+</body>
+</html>

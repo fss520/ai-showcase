@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>游戏数据报表 · 千倍返还：弟子冒险我变强(截至2026-09-04)</title>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<style>
+:root{--ink:#1a2233;--mut:#5b6472;--line:#e6e9ef;--bg:#f6f8fb;--card:#ffffff;--red:#d93026;--up:#c0392b;--blue:#2b6de0;--teal:#0e9f8e;--gold:#d99400;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--ink);padding:24px;line-height:1.55}
+.wrap{max-width:1200px;margin:0 auto}
+h1{font-size:22px;margin-bottom:4px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card .k{font-size:12px;color:var(--mut)}
+.card .v{font-size:20px;font-weight:700;margin-top:4px}
+.card .d{font-size:11px;color:var(--mut);margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:20px}
+.panel h2{font-size:16px;margin-bottom:12px}
+.chart{width:100%;height:340px}
+.chart-sm{width:100%;height:280px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
+th{background:#f2f5fa;font-weight:600}
+tr:hover td{background:#f8fafc}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:12px;color:var(--mut)}
+.hl{color:var(--red);font-weight:600}
+.ok{color:var(--teal);font-weight:600}
+.badge{display:inline-block;background:#fff2f0;color:var(--red);border-radius:20px;padding:1px 10px;font-size:12px;margin-left:6px}
+.badgeb{background:#eef4ff;color:var(--blue)}
+@media(max-width:900px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>游戏数据报表 · 《千倍返还：弟子冒险我变强》</h1>
+<div class="sub">数据源：数数 Thinking Engine(yugong.thinkingdata.cn, 项目 65 · 空间「稳定性测试」· 看板「核心/转化/广告数据」)｜范围：港澳台｜窗口：2026-08-06 ~ 09-04(30天)｜生成：2026-09-05｜IP 排除与看板默认筛选一致</div>
+<div class="grid" id="sumcards"></div>
+
+<div class="panel"><h2>核心大盘趋势(30天 · 8/6 起)</h2><div id="c1" class="chart"></div>
+<div class="note">灰色虚线前为 8 月测试期(数据零星)；9/1 起正式放量。日活跃以 ta_app_start 触发统计。</div></div>
+
+<div class="panel"><h2>新增 与 付费/广告(双轴)</h2><div id="c2" class="chart"></div>
+<div class="note">广告收入为 AppLovin s2s 上报口径(美元)；<b class="hl">上线 4 天成功支付 = 0</b>，9/1 有 5 次订单发起但未完成支付。</div></div>
+
+<div class="two">
+<div class="panel"><h2>留存率(阶段值)</h2><div id="c3" class="chart-sm"></div>
+<div class="note">9/1 cohort 至 9/5 尚未满 7 日，完整 7 日留存需 9/8 后观察；当前“阶段值”口径为 30 天窗口内新增的 7 日留存。</div></div>
+<div class="panel"><h2>在线时长分布(启动次数分桶, 30天)</h2><div id="c4" class="chart-sm"></div>
+<div class="note">看板口径「1 次 ≈ 1 分钟」；全部设备 1,415。</div></div>
+</div>
+
+<div class="two">
+<div class="panel"><h2>广告收入(按广告源, 5天合计)</h2><div id="t_adnet"></div></div>
+<div class="panel"><h2>广告基础数据(逐日)</h2><div id="t_adbase"></div></div>
+</div>
+
+<div class="two">
+<div class="panel"><h2>首日主线任务完成(上线期)</h2><div id="t_task"></div></div>
+<div class="panel"><h2>新手引导步骤(上线期)</h2><div id="t_guide"></div></div>
+</div>
+
+<div class="panel"><h2>口径与提示</h2>
+<ul class="note" style="padding-left:18px">
+<li>本报表从数数平台直接取数：核心趋势为平台事件分析(30 天逐日)结果；留存/分布/转化/广告来自项目已配置的 3 个看板(核心/转化/广告数据)。</li>
+<li>“新增设备/新增角色/日活跃”按团队看板口径（new_device 去重设备、role_create 触发用户、启动类事件）计算。</li>
+<li>8/6–8/31 主要为研发/测试数据（曾出现异常高的崩溃人均值）；9/1 起为正式运营数据。留存与漏斗近 4 天样本仍在积累。</li>
+<li>“付费=0”基于 payment_success/payment 事件 9/1–9/4 无成功支付；若已开放内购请与埋点/商店配置核对。</li>
+<li>广告收入为 s2s 上报(applovin_max_s2s_impression_revenue.revenue)，可能不含部分聚合渠道，与各广告后台对账可能略有差异。</li>
+<li>详细多 Sheet 数据见同目录 Excel 文件。</li>
+</ul></div>
+</div>
+<script>
+const D = {"dates": ["2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-15", "2026-08-16", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-22", "2026-08-23", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04"], "new_device": [0.0, 0.0, 3.0, 0.0, 3.0, 3.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 42.0, 105.0, 0.0, 10.0, 0.0, 0.0, 2.0, 1.0, 7.0, 4.0, 3.0, 1.0, 0.0, 6.0, 390.0, 399.0, 357.0, 359.0], "new_role": [4.0, 0.0, 3.0, 0.0, 11.0, 9.0, 3.0, 11.0, 2.0, 0.0, 0.0, 9.0, 66.0, 113.0, 2.0, 18.0, 0.0, 0.0, 2.0, 1.0, 16.0, 8.0, 4.0, 1.0, 0.0, 15.0, 383.0, 413.0, 372.0, 359.0], "active_users": [14.0, 11.0, 9.0, 2.0, 26.0, 29.0, 13.0, 30.0, 14.0, 2.0, 1.0, 20.0, 75.0, 121.0, 10.0, 41.0, 1.0, 1.0, 13.0, 5.0, 32.0, 14.0, 12.0, 3.0, 3.0, 29.0, 452.0, 533.0, 547.0, 581.0], "active_devices": [9.0, 7.0, 6.0, 2.0, 14.0, 13.0, 9.0, 13.0, 10.0, 2.0, 1.0, 10.0, 48.0, 109.0, 8.0, 22.0, 1.0, 1.0, 10.0, 5.0, 17.0, 12.0, 9.0, 3.0, 3.0, 19.0, 403.0, 510.0, 537.0, 574.0], "launch_cnt": [154.0, 69.0, 61.0, 8.0, 84.0, 122.0, 127.0, 145.0, 125.0, 11.0, 13.0, 77.0, 182.0, 243.0, 90.0, 229.0, 2.0, 2.0, 58.0, 35.0, 203.0, 83.0, 25.0, 10.0, 9.0, 178.0, 3271.0, 3878.0, 4277.0, 4478.0], "launch_per_user": [11.0, 6.27, 6.78, 4.0, 3.23, 4.21, 9.77, 4.83, 8.93, 5.5, 13.0, 3.85, 2.43, 2.01, 9.0, 5.59, 2.0, 2.0, 4.46, 7.0, 6.34, 5.93, 2.08, 3.33, 3.0, 6.14, 7.24, 7.28, 7.82, 7.71], "ad_revenue": [0.0, 0.0, 0.0, 0.0, 0.0, 0.02, 0.06, 0.01, 0.0, 0.0, 0.0, 0.0, 0.0, 0.05, 0.14, 0.12, 0.0, 0.0, 0.13, 0.04, 0.3, 0.2, 0.0, 0.0, 0.02, 0.06, 155.68, 203.33, 229.03, 220.32], "crash_per_user": [47.0, 26.5, 639.5, 384.0, 140.5, 222.94, 45.08, 433.69, 29.15, 3.0, 248.0, 550.7, 33.2, 33.5, 685.0, 78.65, 0.0, 0.0, 1.33, 24.0, 4.62, 2.57, 1.33, 0.0, 0.0, 8.85, 209.78, 97.96, 48.66, 27.94], "pay_users": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 1.0, 1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "pay_orders": [0, 1, 84, 0, 152, 1, 43, 6, 22, 0, 11, 26, 30, 12, 5, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0], "dev_stage": {"当日": 100.0, "次日": 28.6, "3日": 14.32, "4日": 9.84, "5日": 0.0, "6日": 0.0, "7日": 0.0}, "rol_stage": {"当日": 100.0, "次日": 28.6, "3日": 14.32, "4日": 9.84, "5日": 0.0, "6日": 0.0, "7日": 0.0}, "dev_line": ["100", 28.6, 14.32, 9.84, 0.0, 0.0, 0.0], "rol_line": ["100", 28.6, 14.32, 9.84, 0.0, 0.0, 0.0]};
+// 摘要卡
+const cards=[["统计窗口","30天<br>2026-08-06~09-04","港澳台TW/MO/HK"],["上线(9/1-9/4)","新增设备 1,505","新增角色 1,527"],["日活用户峰值","581 · 9/4","启动口径 ta_app_start"],["日活设备峰值","574 · 9/4","去重设备号"],["累计启动","15,904 次","人均 7 次/日"],["广告收入(4天)","US$808.4","s2s 上报口径"],["成功支付(4天)","0 笔","9/1 订单发起5次"],["崩溃人均(9/4)","27 次/设备","较9/1(209)大幅下降"]];
+document.getElementById('sumcards').innerHTML = cards.map(c=>`<div class="card"><div class="k">${c[0]}</div><div class="v">${c[1]}</div><div class="d">${c[2]}</div></div>`).join('');
+function mk(id){return echarts.init(document.getElementById(id));}
+const AX={axisLine:{lineStyle:{color:'#c6cdd8'}},axisLabel:{color:'#5b6472'},splitLine:{lineStyle:{color:'#eef1f6'}}};
+// c1 核心趋势
+const c1=mk('c1');
+c1.setOption({tooltip:{trigger:'axis'},legend:{top:0},grid:{left:60,right:30,top:36,bottom:30},
+ xAxis:{type:'category',data:D.dates,...AX},yAxis:[{type:'value',name:'设备/用户',...AX},{type:'value',name:'',...AX}],
+ series:[{name:'新增设备',type:'bar',data:D.new_device,itemStyle:{color:'#2b6de0'}},
+ {name:'新增角色',type:'bar',data:D.new_role,itemStyle:{color:'#8ab4f8'}},
+ {name:'日活用户',type:'line',data:D.active_users,smooth:true,itemStyle:{color:'#d93026'},lineStyle:{width:3}},
+ {name:'日活设备',type:'line',data:D.active_devices,smooth:true,itemStyle:{color:'#d99400'},lineStyle:{width:2}}]});
+// c2 启动/人均/广告
+const c2=mk('c2');
+c2.setOption({tooltip:{trigger:'axis'},legend:{top:0},grid:{left:60,right:60,top:36,bottom:30},
+ xAxis:{type:'category',data:D.dates,...AX},
+ yAxis:[{type:'value',name:'次数',...AX},{type:'value',name:'广告收入(USD)',...AX}],
+ series:[{name:'启动次数',type:'bar',data:D.launch_cnt,itemStyle:{color:'#0e9f8e',opacity:.85}},
+ {name:'人均启动',type:'line',data:D.launch_per_user,smooth:true,itemStyle:{color:'#1a2233'}},
+ {name:'广告收入',type:'line',yAxisIndex:1,data:D.ad_revenue,smooth:true,itemStyle:{color:'#d93026'},lineStyle:{width:3}},
+ {name:'付费人数',type:'line',data:D.pay_users,itemStyle:{color:'#b32018'}}]});
+// c3 留存
+const c3=mk('c3');
+c3.setOption({tooltip:{trigger:'axis'},legend:{top:0},grid:{left:50,right:20,top:36,bottom:30},
+ xAxis:{type:'category',data:['当日','次日','3日','4日','5日','6日','7日'],...AX},
+ yAxis:{type:'value',max:100,...AX},
+ series:[{name:'新增设备留存%',type:'line',data:D.dev_line,smooth:true,itemStyle:{color:'#2b6de0'},lineStyle:{width:3}},
+ {name:'新增角色留存%',type:'line',data:D.rol_line,smooth:true,itemStyle:{color:'#d99400'}}]});
+// c4 时长分布
+const c4=mk('c4');
+c4.setOption({tooltip:{trigger:'item'},grid:{left:60,right:20,top:20,bottom:60},
+ xAxis:{type:'category',data:["(0, 2)次", "[2, 5)次", "[5, 10)次", "[10, 20)次", "[20, 30)次", "[30, 60)次", "[60, 90)次", "[90, 120)次", "[120, +∞)次"],axisLabel:{rotate:30,color:'#5b6472'},axisLine:{lineStyle:{color:'#c6cdd8'}}},
+ yAxis:{type:'value',name:'设备占比%',...AX},
+ series:[{type:'bar',data:[4.66, 6.86, 8.98, 19.15, 9.47, 14.35, 9.96, 7.0, 19.58],itemStyle:{color:'#0e9f8e'},label:{show:true,position:'top',fontSize:10,color:'#1a2233'}}]});
+function tbl(id,rows){document.getElementById(id).innerHTML='<table>'+rows.map((r,i)=>'<tr>'+r.map(c=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>';}
+tbl('t_adnet',[["广告源", "广告收入(USD, 5天)"]]);tbl('t_adbase',[["日期 1", "看广告用户均次数", "新用户看广告均次数", "人均广告次数", "看广告完成率", "广告填充率"]]);tbl('t_task',[["task_id", "task_name", "任务完成用户数", "用户占比"]]);tbl('t_guide',[["step_id 1", "step_name", "步骤用户数", "步骤用户占比"]]);
+window.addEventListener('resize',()=>{c1.resize();c2.resize();c3.resize();c4.resize();});
+</script>
+</body></html>

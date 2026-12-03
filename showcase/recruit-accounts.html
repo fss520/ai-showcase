@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>游戏公司小红书招聘账号清单</title>
+<style>
+  :root {
+    --red: #FF2442;
+    --red-dark: #e01a35;
+    --ink: #1f2329;
+    --ink-2: #5b6472;
+    --ink-3: #8a919e;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --line: #eceef2;
+    --tag-bg: #f3f4f7;
+    --shadow: 0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.06);
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 80px; }
+
+  .hero { margin-bottom: 28px; }
+  .hero .badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #ffeef1; color: var(--red);
+    font-size: 13px; font-weight: 600;
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+  }
+  .hero .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--red); }
+  .hero h1 {
+    font-size: 28px; font-weight: 700; letter-spacing: -.5px;
+    line-height: 1.25; margin-bottom: 10px;
+  }
+  .hero h1 .accent { color: var(--red); }
+  .hero p.sub { color: var(--ink-2); font-size: 15px; max-width: 620px; }
+
+  .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; padding: 12px 18px; flex: 1; min-width: 120px;
+    box-shadow: var(--shadow);
+  }
+  .stat .num { font-size: 24px; font-weight: 700; color: var(--ink); }
+  .stat .num.red { color: var(--red); }
+  .stat .lbl { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+
+  .searchbar { position: relative; margin-bottom: 22px; }
+  .searchbar input {
+    width: 100%; padding: 14px 18px 14px 46px;
+    font-size: 15px; color: var(--ink);
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 12px; outline: none; transition: .2s;
+    box-shadow: var(--shadow);
+  }
+  .searchbar input:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255,36,66,.12); }
+  .searchbar .icon {
+    position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+    width: 18px; height: 18px; color: var(--ink-3);
+  }
+
+  .list { display: flex; flex-direction: column; gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 22px 24px;
+    box-shadow: var(--shadow); transition: transform .15s, box-shadow .15s;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(16,24,40,.05), 0 14px 34px rgba(16,24,40,.09); }
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .card-info { flex: 1; min-width: 0; }
+  .company-row { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .company { font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
+  .company-en { font-size: 12.5px; color: var(--ink-3); font-weight: 600; letter-spacing: .3px; }
+  .index {
+    flex-shrink: 0; width: 40px; height: 40px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, #ff2442, #ff5a72);
+  }
+  .account { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .account .label { font-size: 12px; color: var(--ink-3); font-weight: 600; background: var(--tag-bg); padding: 3px 8px; border-radius: 6px; }
+  .account .name { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .account .name .xh { color: var(--red); font-weight: 700; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .tag { font-size: 12px; color: var(--ink-2); background: var(--tag-bg); padding: 3px 10px; border-radius: 999px; }
+  .card-actions { display: flex; gap: 10px; margin-top: 2px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    padding: 10px 18px; border-radius: 10px; transition: .18s;
+  }
+  .btn-primary { background: var(--red); color: #fff; }
+  .btn-primary:hover { background: var(--red-dark); }
+  .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+  .note {
+    margin-top: 24px; background: #fffaf5; border: 1px solid #f5e6d8;
+    border-radius: 12px; padding: 16px 18px; font-size: 13px; color: #8a6a4f;
+  }
+  .note b { color: #6b4c2f; }
+  .footer { margin-top: 28px; text-align: center; font-size: 12.5px; color: var(--ink-3); }
+
+  .no-result { text-align: center; color: var(--ink-3); padding: 40px 0; display: none; }
+  @media (max-width: 520px) {
+    .wrap { padding: 24px 14px 60px; }
+    .hero h1 { font-size: 23px; }
+    .card { padding: 18px; }
+    .card-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="badge"><span class="dot"></span>小红书 · 游戏行业招聘官号盘点</div>
+    <h1>游戏公司 <span class="accent">小红书招聘账号</span> 清单</h1>
+    <p class="sub">以下为目前在小红书平台开设官方账号、用于发布招聘与雇主品牌内容的游戏公司。点击按钮即可直达对应的小红书账号。</p>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><div class="num red">17</div><div class="lbl">收录游戏公司</div></div>
+    <div class="stat"><div class="num">2026-10-22</div><div class="lbl">信息整理日期</div></div>
+    <div class="stat"><div class="num">官方</div><div class="lbl">信息来源</div></div>
+  </div>
+
+  <div class="searchbar">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <input id="search" type="text" placeholder="搜索公司或小红书账号名，例如：米哈游 / 鹰角 / 冰川">
+  </div>
+
+  <div class="list" id="list"></div>
+  <div class="no-result" id="noResult">没有找到匹配的公司，换个关键词试试～</div>
+
+  <div class="note">
+    <b>说明：</b>① 信息整理自各公司官方招聘公告、校招官网及公开渠道，账号名称与代表作均以官方发布为准；② 受小红书隐私与访问限制，部分账号无法直接抓取到永久主页 ID，此类条目提供的是<b>官方账号名搜索直达链接</b>（点击后在小红书内即可看到该官方账号，头像带蓝 V / 官方认证标识）；③ 少数账号存在"主号 + 招聘子号"的情况（如吉比特、腾讯），已在对应条目中标注。
+  </div>
+
+  <div class="footer">数据截止 2026-10-22 · 如链接失效请以小红书站内搜索账号名为准</div>
+</div>
+
+<script>
+function searchUrl(kw){
+  return "https://www.xiaohongshu.com/search_result?keyword=" + encodeURIComponent(kw);
+}
+const companies = [
+  { name:"米哈游", en:"miHoYo", account:"米哈游人才引进事务所", direct:false,
+    tags:["原神","崩坏:星穹铁道","绝区零"], city:"上海 / 北京", url:searchUrl("米哈游人才引进事务所") },
+  { name:"网易游戏 · 雷火", en:"NetEase ThunderFire", account:"网易游戏雷火小师妹", direct:false,
+    tags:["逆水寒","永劫无间","倩女幽魂"], city:"杭州 / 上海", url:searchUrl("网易游戏雷火小师妹") },
+  { name:"腾讯游戏校园", en:"Tencent Games", account:"鹅仔社｜腾讯游戏校园", direct:false,
+    tags:["王者荣耀","和平精英","三角洲行动"], city:"深圳 / 上海 / 北京", url:searchUrl("鹅仔社 腾讯游戏校园") },
+  { name:"叠纸游戏", en:"Papergames", account:"叠纸游戏招聘", direct:false,
+    tags:["恋与深空","无限暖暖","闪耀暖暖"], city:"上海 / 苏州", url:searchUrl("叠纸游戏招聘") },
+  { name:"三七互娱", en:"37 Interactive", account:"三七互娱招聘", direct:false,
+    tags:["斗罗大陆:魂师对决","Puzzles & Survival"], city:"广州 / 上海 / 北京", url:searchUrl("三七互娱招聘") },
+  { name:"莉莉丝游戏", en:"Lilith Games", account:"莉莉丝游戏招聘", direct:false,
+    tags:["万国觉醒","剑与远征","AFK Journey"], city:"上海", url:searchUrl("莉莉丝游戏招聘") },
+  { name:"鹰角网络", en:"Hypergryph", account:"鹰角网络招聘", direct:false,
+    tags:["明日方舟","明日方舟:终末地"], city:"上海", url:searchUrl("鹰角网络招聘") },
+  { name:"库洛游戏", en:"KURO GAMES", account:"库洛游戏招聘-库洛洛", direct:true,
+    tags:["鸣潮","战双帕弥什"], city:"广州 / 上海", url:"https://www.xiaohongshu.com/explore/65b4f9a7000000001e00d6e5" },
+  { name:"点点互动", en:"Century Games", account:"点点互动招聘", direct:true,
+    tags:["无尽冬日","飞龙岛历险记"], city:"北京", url:"https://www.xiaohongshu.com/user/profile/63a546ec00000000260063de" },
+  { name:"完美世界", en:"Perfect World", account:"完美世界万事屋", direct:false,
+    tags:["诛仙","幻塔","梦幻新诛仙"], city:"北京 / 上海 / 成都", url:searchUrl("完美世界万事屋") },
+  { name:"吉比特 · 雷霆游戏", en:"G-bits / Leiting", account:"吉比特招聘君", direct:false,
+    tags:["问道","一念逍遥","杖剑传说"], city:"深圳 / 厦门", url:searchUrl("吉比特招聘君") },
+  { name:"沐瞳科技", en:"MOONTON", account:"沐瞳MOONTON", direct:false,
+    tags:["决胜巅峰 (MLBB)","潮汐守望者"], city:"上海", url:searchUrl("沐瞳MOONTON") },
+  { name:"哔哩哔哩", en:"bilibili", account:"哔哩哔哩招聘", direct:true,
+    tags:["碧蓝航线","三国:谋定天下"], city:"上海 / 北京 / 深圳", url:"https://www.xiaohongshu.com/user/profile/64e5b3660000000001010c21" },
+  { name:"冰川网络", en:"Qihoo / Q1 Game", account:"冰川网络招聘", direct:false,
+    tags:["X-Clash","超能世界"], city:"深圳", url:searchUrl("冰川网络招聘") },
+  { name:"波克城市", en:"BOKE / 波克科技", account:"波克招聘", direct:false,
+    tags:["捕鱼达人","爆炒江湖","Tile Master"], city:"上海", url:searchUrl("波克招聘") },
+  { name:"巨人网络", en:"Giant Network", account:"巨人网络", direct:false,
+    tags:["征途","球球大作战","超自然行动组"], city:"上海", url:searchUrl("巨人网络") },
+  { name:"掌趣科技", en:"Ourpalm", account:"掌趣科技招聘", direct:false,
+    tags:["全民奇迹","拳皇98终极之战OL"], city:"北京", url:searchUrl("掌趣科技招聘") },
+];
+
+const listEl = document.getElementById("list");
+const noResultEl = document.getElementById("noResult");
+const searchEl = document.getElementById("search");
+
+function render(data){
+  listEl.innerHTML = "";
+  if(data.length === 0){ noResultEl.style.display = "block"; return; }
+  noResultEl.style.display = "none";
+  data.forEach((c, i) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const tags = c.tags.map(t => `<span class="tag">${t}</span>`).join("");
+    const linkLabel = c.direct ? "打开小红书主页" : "搜索直达该账号";
+    const iconArrow = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg>`;
+    card.innerHTML = `
+      <div class="card-top">
+        <div class="card-info">
+          <div class="company-row">
+            <span class="company">${c.name}</span>
+            <span class="company-en">${c.en}</span>
+          </div>
+          <div class="account">
+            <span class="label">小红书账号</span>
+            <span class="name"><span class="xh">@</span>${c.account}</span>
+            <span class="label">${c.city}</span>
+          </div>
+          <div class="tags">${tags}</div>
+        </div>
+        <div class="index">${String(i+1).padStart(2,"0")}</div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="${c.url}" target="_blank" rel="noopener noreferrer">${iconArrow}${linkLabel}</a>
+      </div>
+    `;
+    listEl.appendChild(card);
+  });
+}
+
+searchEl.addEventListener("input", (e) => {
+  const kw = e.target.value.trim().toLowerCase();
+  const filtered = companies.filter(c =>
+    (c.name + c.en + c.account + c.tags.join("")).toLowerCase().includes(kw)
+  );
+  render(filtered);
+});
+
+render(companies);
+</script>
+</body>
+</html>

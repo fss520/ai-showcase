@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d18">
+<title>上海假面信息科技 · 实习生组团招募</title>
+<style>
+  :root{
+    --bg:#0b0d18;
+    --bg2:#12142a;
+    --card:rgba(255,255,255,.04);
+    --line:rgba(255,255,255,.10);
+    --txt:#f4f5ff;
+    --sub:#a7abc4;
+    --cyan:#38e1ff;
+    --green:#7dff5f;
+    --purple:#9b7bff;
+    --orange:#ffa94d;
+    --pink:#ff5fa2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--bg)}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;
+    color:var(--txt);
+    line-height:1.6;
+    min-height:100vh;
+    overflow-x:hidden;
+    background:
+      radial-gradient(1200px 600px at 85% -5%, rgba(155,123,255,.20), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(56,225,255,.16), transparent 55%),
+      var(--bg);
+  }
+  .wrap{max-width:520px;margin:0 auto;padding:0 20px 60px;position:relative}
+
+  /* top bar */
+  .topbar{display:flex;align-items:center;gap:12px;padding:18px 0 6px}
+  .logo{width:46px;height:46px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+  .logo img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 10px rgba(155,123,255,.4))}
+  .co-name{font-size:15px;font-weight:600;letter-spacing:.5px}
+  .co-sub{font-size:12px;color:var(--sub)}
+
+  /* hero */
+  .hero{position:relative;padding:34px 0 22px;text-align:center}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--green);background:rgba(125,255,95,.12);border:1px solid rgba(125,255,95,.28);padding:5px 12px;border-radius:999px;margin-bottom:16px}
+  .badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green)}
+  h1{font-size:34px;font-weight:800;line-height:1.18;letter-spacing:1px}
+  h1 .hl{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--sub);font-size:14px;margin-top:12px}
+
+  /* stat chips */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:26px 0 8px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 14px;text-align:center;position:relative;overflow:hidden}
+  .stat b{display:block;font-size:24px;font-weight:800;color:var(--cyan)}
+  .stat.g b{color:var(--green)}
+  .stat.p b{color:var(--purple)}
+  .stat.o b{color:var(--orange)}
+  .stat span{font-size:12px;color:var(--sub)}
+
+  /* section */
+  .sec{margin-top:30px}
+  .sec-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700;margin-bottom:14px}
+  .sec-title::before{content:"";width:4px;height:18px;border-radius:2px;background:linear-gradient(var(--cyan),var(--purple))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+
+  /* intro card */
+  .intro .lead{font-size:15px;font-weight:600;margin-bottom:10px}
+  .intro .lead em{font-style:normal;color:var(--green)}
+  .intro p{font-size:14px;color:var(--sub)}
+  .flow{display:flex;align-items:center;justify-content:space-between;margin-top:16px;gap:4px}
+  .flow .step{font-size:12px;color:var(--sub);text-align:center;flex:1}
+  .flow .step i{display:block;font-size:11px;color:var(--cyan);margin-bottom:4px;font-style:normal}
+  .flow .arr{color:var(--cyan);font-size:12px}
+
+  /* list */
+  ul.list{list-style:none;margin-top:4px}
+  ul.list li{position:relative;padding-left:22px;font-size:14px;color:#e2e4f2;margin-bottom:10px}
+  ul.list li:last-child{margin-bottom:0}
+  ul.list li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:700}
+
+  /* salary */
+  .salary{background:linear-gradient(135deg,rgba(155,123,255,.18),rgba(56,225,255,.12));border:1px solid rgba(155,123,255,.35);border-radius:18px;padding:20px;display:flex;align-items:center;gap:14px}
+  .salary .ico{font-size:30px}
+  .salary .txt{font-size:13px;color:var(--sub)}
+  .salary .txt b{display:block;font-size:22px;color:var(--txt);font-weight:800;margin-top:2px}
+  .salary .txt b em{font-style:normal;color:var(--orange)}
+
+  /* contact / apply */
+  .apply{margin-top:34px}
+  .apply .head{text-align:center;margin-bottom:18px}
+  .apply .head h2{font-size:22px;font-weight:800}
+  .apply .head p{font-size:13px;color:var(--sub);margin-top:4px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px;border-radius:16px;font-size:16px;font-weight:700;text-decoration:none;margin-bottom:12px;border:1px solid transparent;transition:transform .08s}
+  .btn:active{transform:scale(.98)}
+  .btn-wechat{background:linear-gradient(90deg,#2bd66b,#08c453);color:#04230f}
+  .btn-mail{background:linear-gradient(90deg,var(--cyan),#3d7bff);color:#04101f}
+  .btn-call{background:var(--card);border-color:var(--line);color:var(--txt)}
+  .btn-call small{color:var(--sub);font-weight:500;font-size:12px}
+
+  .wxbox{margin:6px 0 18px;text-align:center;background:var(--card);border:1px dashed rgba(125,255,95,.35);border-radius:18px;padding:18px}
+  .wxbox img{width:150px;height:150px;border-radius:12px;background:#fff;object-fit:cover}
+  .wxbox .tip{font-size:12px;color:var(--sub);margin-top:10px}
+  .wxbox .tip b{color:var(--green)}
+  #wxcopy{margin-top:10px;display:inline-block;font-size:13px;color:var(--cyan);cursor:pointer;border:1px solid rgba(56,225,255,.4);padding:6px 14px;border-radius:999px}
+
+  .contact-line{text-align:center;font-size:13px;color:var(--sub);margin-top:6px}
+  .contact-line b{color:var(--txt)}
+
+  /* company */
+  .co-sec{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+  .co-sec p{font-size:13px;color:var(--sub);margin-bottom:10px}
+  .co-sec .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .co-sec .tag{font-size:12px;color:var(--purple);background:rgba(155,123,255,.12);border:1px solid rgba(155,123,255,.3);padding:4px 10px;border-radius:999px}
+
+  .footer{text-align:center;margin-top:36px;font-size:12px;color:#5b5f7a}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="logo"><img id="logoImg" src="assets/logo-transparent.png" alt="" onerror="this.remove()"></div>
+    <div>
+      <div class="co-name">上海假面信息科技有限公司</div>
+      <div class="co-sub">微媒 WB.US 旗下 · 创新互动娱乐</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="badge"><span class="dot"></span>实习生组团招募 · 长期有效</div>
+    <h1>一起做一款<br><span class="hl">创新塔防游戏</span></h1>
+    <p>深度参与真实项目 · 完整体验一个版本从 0 到 1</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>5-10</b><span>人小队作战</span></div>
+    <div class="stat g"><b>3-4 个月</b><span>完整版本实战</span></div>
+    <div class="stat p"><b>全阶段</b><span>设计→美术→开发→测试</span></div>
+    <div class="stat o"><b>组团</b><span>支持抱团投递</span></div>
+  </div>
+
+  <div class="sec intro">
+    <div class="sec-title">项目介绍</div>
+    <div class="card">
+      <div class="lead">面向<em>全体在校生</em>，不限应届生</div>
+      <p>你将在制作人及资深策划的带领下，深度参与一款在研创新塔防游戏。这里<em style="color:var(--green)">不是打杂岗</em>，你的成果会直接进入项目内容，是真正能写进作品集的实战经历。</p>
+      <div class="flow">
+        <div class="step"><i>①</i>设计</div><div class="arr">→</div>
+        <div class="step"><i>②</i>美术产出</div><div class="arr">→</div>
+        <div class="step"><i>③</i>开发落地</div><div class="arr">→</div>
+        <div class="step"><i>④</i>测试迭代</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">我们期待这样的你</div>
+    <div class="card">
+      <ul class="list">
+        <li>真心热爱游戏，游玩视野广泛，不局限于 3A 大作</li>
+        <li>熟悉塔防、卡牌、RPG 品类，有自己的玩法理解优先</li>
+        <li>愿意沉下心做游戏创作，对游戏行业有长期热情</li>
+        <li>希望把想法落地成真实可玩的内容</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">实习待遇</div>
+    <div class="salary">
+      <div class="ico">💰</div>
+      <div class="txt">实习薪资<b><em>200-300</em> 元 / 天</b></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="lead" style="font-size:14px;margin-bottom:10px">你可以收获</div>
+      <ul class="list">
+        <li>深度参与原创塔防项目完整版本制作，积累可放入作品集的真实成果</li>
+        <li>由制作人、资深成员带教，学习商业游戏项目实战开发方式</li>
+        <li>开放包容的创作氛围，你的玩法/美术/技术想法都有机会被讨论和落地</li>
+        <li>表现优异者可长期实习，应届生可优先获得转正机会</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="apply">
+    <div class="head">
+      <h2>投递 &amp; 联系</h2>
+      <p>简历投递 + 微信咨询，直接找到我们</p>
+    </div>
+
+    <div class="wxbox">
+      <img id="wxQr" src="assets/qr.png" alt="微信二维码" onerror="this.parentElement.style.display='none'">
+      <div class="tip">扫码加微信咨询（备注「<b>实习生+姓名+学校</b>」）</div>
+      <div id="wxcopy">📋 复制微信号：17621390236</div>
+    </div>
+
+    <a class="btn btn-wechat" href="javascript:;" id="btnWx">💬 微信咨询（同电话）</a>
+    <a class="btn btn-mail" href="mailto:shasha.fan@jiamiantech.com?subject=实习生投递-姓名-学校">📧 一键投递简历</a>
+    <a class="btn btn-call" href="tel:17621390236">📞 拨打电话<small>　17621390236</small></a>
+
+    <div class="contact-line">联系人：<b>范莎莎</b> · 微信同手机号</div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-title">关于我们</div>
+    <div class="co-sec">
+      <p>上海假面信息科技有限公司是微媒（WB.US）旗下公司，集团内为数不多保持独立探索、快速迭代的公司；曾获金沙江创投、巨人网络、昆仑万维、洪泰基金等知名机构投资。</p>
+      <p>公司致力于打造创新的互动娱乐产品，聚焦精品游戏研发运营，代表作有「猫之茗」等知名游戏。坐落于美丽的上海市徐汇区，汇聚大量国内外优秀人才。</p>
+      <div class="tags">
+        <span class="tag">餐饮补贴</span><span class="tag">交通补贴</span><span class="tag">住房补贴</span>
+        <span class="tag">节日礼品</span><span class="tag">项目奖金</span><span class="tag">期权激励</span>
+        <span class="tag">员工培养计划</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">上海假面信息科技有限公司 · 期待优秀的你加入</div>
+</div>
+
+<script>
+  // 复制微信号
+  var wx = '17621390236';
+  document.getElementById('wxcopy').addEventListener('click', function(){
+    copyText(wx, this);
+  });
+  document.getElementById('btnWx').addEventListener('click', function(){
+    copyText(wx, this, '微信号已复制，去微信搜索添加吧');
+  });
+  function copyText(t, el, msg){
+    msg = msg || '微信号已复制';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(function(){
+        var old = el.innerHTML;
+        el.innerHTML = '✅ ' + msg;
+        setTimeout(function(){ el.innerHTML = old; }, 2000);
+      }).catch(function(){ promptCopy(t, el, msg); });
+    } else {
+      promptCopy(t, el, msg);
+    }
+  }
+  function promptCopy(t, el, msg){
+    var ta = document.createElement('textarea');
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta);
+    var old = el.innerHTML;
+    el.innerHTML = '✅ ' + msg;
+    setTimeout(function(){ el.innerHTML = old; }, 2000);
+  }
+  // 微信二维码点击放大
+  var qr = document.getElementById('wxQr');
+  if(qr){ qr.addEventListener('click', function(){ this.style.width = this.style.width==='220px' ? '150px' : '220px'; this.style.height = this.style.width; }); }
+</script>
+</body>
+</html>

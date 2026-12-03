@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WorkBuddy 成果展厅 · 2026 夏–冬</title>
+<style>
+  :root{
+    --bg:#f4f6fa; --card:#ffffff; --ink:#161c2d; --ink2:#4a556e; --ink3:#8791a6;
+    --line:#e5e9f1; --brand:#3d55c8; --brand2:#6b7ff0;
+    --online:#12996b; --local:#3d55c8; --auto:#8a55c8; --file:#7a8599;
+    --shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+    --shadow-h:0 4px 12px rgba(20,30,60,.08),0 18px 44px rgba(20,30,60,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex;align-items:center;gap:28px;height:62px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;letter-spacing:.2px;white-space:nowrap}
+  .logo .dot{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,#3d55c8,#8a6cf0);position:relative;flex:none}
+  .logo .dot:after{content:"";position:absolute;inset:6px;border:2px solid #fff;border-radius:3px;opacity:.9}
+  .nav{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:13.5px;color:var(--ink2);white-space:nowrap;transition:color .2s}
+  .nav a:hover{color:var(--brand)}
+  .topbar .meta{margin-left:auto;font-size:12px;color:var(--ink3);white-space:nowrap}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{position:sticky;top:62px;z-index:40;background:rgba(244,246,250,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .toolbar .wrap{display:flex;align-items:center;gap:14px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--ink2);font-size:13px;padding:7px 15px;border-radius:99px;cursor:pointer;transition:.18s;font-family:inherit}
+  .chip:hover{border-color:#b9c4e8;color:var(--brand)}
+  .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(61,85,200,.24)}
+  .search{margin-left:auto;position:relative}
+  .search input{
+    width:220px;padding:8px 14px 8px 34px;border:1px solid var(--line);border-radius:9px;
+    background:#fff;font-size:13px;font-family:inherit;color:var(--ink);outline:none;transition:.2s
+  }
+  .search input:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(107,127,240,.13);width:250px}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
+
+  /* ---------- sections ---------- */
+  main{padding:28px 0 40px}
+  section{padding-top:20px;scroll-margin-top:130px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:8px}
+  .sec-num{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:2px;font-variant-numeric:tabular-nums}
+  .sec-head h2{font-size:25px;letter-spacing:-.5px;font-weight:700}
+  .sec-desc{color:var(--ink3);font-size:13.5px;margin-bottom:22px;max-width:720px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s,border-color .22s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow-h);border-color:#cdd6ee}
+  .card.wide{grid-column:1/-1;flex-direction:row;min-height:216px}
+  .thumb{position:relative;overflow:hidden;background:linear-gradient(135deg,#e9edfb,#dfe7f7)}
+  .card.wide .thumb{width:38%;flex:none}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .card:hover .thumb img{transform:scale(1.045)}
+  .thumb .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,26,53,.05),transparent 60%)}
+  .body{padding:20px 22px 19px;flex:1;display:flex;flex-direction:column;min-width:0}
+  .card.wide .body{padding:24px 26px}
+  .row1{display:flex;align-items:center;gap:9px;margin-bottom:11px;flex-wrap:wrap}
+  .badge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;letter-spacing:.3px;white-space:nowrap}
+  .b-online{background:#e4f6ee;color:var(--online)}
+  .b-local{background:#e9edfd;color:var(--local)}
+  .b-auto{background:#f2e9fb;color:var(--auto)}
+  .b-file{background:#eef1f5;color:var(--file)}
+  .date{font-size:11.5px;color:var(--ink3);margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .card h3{font-size:18px;line-height:1.4;font-weight:680;letter-spacing:-.2px;margin-bottom:9px}
+  .card.wide h3{font-size:21px}
+  .desc{font-size:13.5px;color:var(--ink2);line-height:1.75;flex:1}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:13px}
+  .tag{font-size:11.5px;color:var(--ink3);background:#f4f6fa;border:1px solid #edf0f5;padding:2px 8px;border-radius:5px}
+  .foot{display:flex;align-items:center;gap:12px;margin-top:17px;padding-top:14px;border-top:1px solid #f0f2f7;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--brand);
+    background:#f0f3fe;border:0;border-radius:8px;padding:8px 14px;cursor:pointer;font-family:inherit;transition:.18s
+  }
+  .btn:hover{background:var(--brand);color:#fff}
+  .btn.ghost{background:transparent;color:var(--ink3);border:1px solid var(--line);font-weight:500}
+  .btn.ghost:hover{background:#f4f6fa;color:var(--ink2)}
+  .path{font-size:11.5px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all;line-height:1.5}
+  .live{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--auto);font-weight:600}
+  .live i{width:7px;height:7px;border-radius:50%;background:var(--auto);box-shadow:0 0 0 4px rgba(138,85,200,.14);animation:pulse 2s infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(138,85,200,0)}}
+  .empty{grid-column:1/-1;text-align:center;padding:60px 20px;color:var(--ink3);font-size:14px}
+  .count{font-size:12.5px;color:var(--ink3);padding-top:24px}
+
+  /* ---------- how to deploy ---------- */
+  .howto{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px;box-shadow:var(--shadow);margin-top:44px;scroll-margin-top:130px}
+  .howto-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+  .howto-head h2{font-size:22px;font-weight:700;letter-spacing:-.4px}
+  .howto .lead{font-size:13.5px;color:var(--ink3);margin-bottom:18px}
+  .steps{list-style:none;counter-reset:step}
+  .steps li{
+    counter-increment:step;display:flex;gap:16px;align-items:baseline;
+    padding:13px 0;border-top:1px solid #f0f2f7;font-size:14px;color:var(--ink2);line-height:1.7
+  }
+  .steps li:before{
+    content:counter(step,decimal-leading-zero);flex:none;font-size:12px;font-weight:700;
+    color:var(--brand);font-variant-numeric:tabular-nums;letter-spacing:1px
+  }
+  .howto-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;padding-top:18px;border-top:1px solid #f0f2f7}
+  .howto-foot .hint{font-size:12.5px;color:var(--ink3)}
+
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;color:var(--ink3);font-size:12.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media(max-width:860px){
+    .wrap{padding:0 18px}
+    .grid{grid-template-columns:1fr}
+    .card.wide{flex-direction:column;min-height:0}
+    .card.wide .thumb{width:100%;height:190px}
+    .nav{display:none}
+    .search{margin-left:0;width:100%}
+    .search input,.search input:focus{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="logo"><span class="dot"></span> WorkBuddy 成果展厅</div>
+    <nav class="nav">
+      <a href="#s1">数据与洞察</a>
+      <a href="#s2">自动化与工具</a>
+      <a href="#s3">网页与小游戏</a>
+      <a href="#s4">文档与材料</a>
+    </nav>
+    <span class="meta">2026.08 — 12</span>
+  </div>
+</div>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="chips" id="chips">
+      <button class="chip on" data-f="all">全部</button>
+      <button class="chip" data-f="s1">数据与洞察</button>
+      <button class="chip" data-f="s2">自动化与工具</button>
+      <button class="chip" data-f="s3">网页与小游戏</button>
+      <button class="chip" data-f="s4">文档与材料</button>
+    </div>
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+      <input id="q" type="search" placeholder="搜索成果 / 关键词" autocomplete="off">
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="app"></main>
+
+<section class="howto wrap" id="deploy">
+  <div class="howto-head"><span class="sec-num">05</span><h2>如何部署上线</h2></div>
+  <p class="lead">用 WorkBuddy 把一个网站发出去，你只需要做这 5 件事。</p>
+  <ol class="steps">
+    <li>把网页、图片和子页面都放进同一个文件夹，页面里只写相对路径，不要引用本机的绝对路径。</li>
+    <li>对 WorkBuddy 说一句「部署上线」，并指定用哪个托管平台，这里用的是 GitHub Pages。</li>
+    <li>第一次使用时登录并授权 GitHub 账号，让工具拿到创建仓库和推送代码的权限。</li>
+    <li>给站点起个仓库名、确认公开范围，之后的提交、推送、开启 Pages 都由工具完成。</li>
+    <li>拿到在线链接后自己点开逐项检查，确认链接都能打开，再发给同事。</li>
+  </ol>
+  <div class="howto-foot">
+    <a class="btn" href="https://fss520.github.io/wb-showcase/" target="_blank" rel="noopener">打开本站在线地址 <span aria-hidden="true">↗</span></a>
+    <span class="hint">本页托管于 GitHub Pages · 仓库 fss520/wb-showcase</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>WorkBuddy 成果展厅 · 汇总自本机 Desktop\workbuddy 工作区</span>
+    <span>整理于 2026-12-03</span>
+  </div>
+</footer>
+
+<script>
+const DATA = [
+  { g:'s1', t:'数据与洞察', d:'把散在各处的数据变成能直接看的页面和结论', items:[
+    { title:'海内外游戏玩法品类趋势报告站', status:'online', date:'2026-11',
+      desc:'GitHub Pages 在线站。分地区 + 时间轴的多维趋势可视化，12 个品类的配色按色相环等分加明暗交替，避免糊色；数据由真实采集脚本生成。',
+      tags:['ECharts','GitHub Pages','真实数据'], url:'https://fss520.github.io/game-trend-report/', wide:true },
+    { title:'游戏市场每日简报', status:'online', date:'2026-11',
+      desc:'游戏趋势日报在线站：每日简报、微小 / 抖小 TOP100、素材榜，以及素材品类周趋势、各品类在榜产品数趋势，每天自动更新。',
+      tags:['每日更新','榜单 TOP100','素材趋势'], url:'https://fss520.github.io/game-trends/' },
+    { title:'游戏测评档案', status:'online', date:'2026-12',
+      desc:'「玩过、拆过、量过的游戏，都在这里」——在线测评档案站，把游戏试玩、拆解与量化记录按条目归档，可逐款查阅。',
+      tags:['测评档案','逐款拆解','GitHub Pages'], url:'https://fss520.github.io/game-reviews/index.html' },
+    { title:'数数游戏数据报表与三套看板', status:'local', date:'2026-09',
+      desc:'从数数平台取数交付 Excel 10 sheets + 可视化页，另做每日数据看板、千倍返还面板、项目 63 付费看板，含实时刷新通道与口径说明。',
+      tags:['10 sheets','留存 / 付费','口径说明'], url:'showcase/data-viz.html' },
+    { title:'波克两团队情况整理与测试数据', status:'online', date:'2026-11',
+      desc:'娱公细胞 + 修狗团队简介在线页：按项目代号分列两条研发线，含团队规模、制作人背景与港台测试留存付费数据。',
+      tags:['细胞 / 修狗','团队简介','测试数据'], url:'https://fss520.github.io/game-reviews/boke/' }
+  ]},
+  { g:'s2', t:'自动化与工具', d:'重复的事交给定时任务，复杂的事沉淀成技能包', items:[
+    { title:'在职员工转正 / 合同到期提醒', status:'auto', date:'2026-09',
+      desc:'腾讯文档在线表 + 企业微信机器人的定时提醒，每天 11:00 跑。云函数方案验证后改走 Windows 计划任务，附带部署指引与本地日志。',
+      tags:['每日 11:00','腾讯文档','企微机器人'], path:'Desktop\\workbuddy\\腾讯文档' },
+    { title:'每日趋势数据采集与页面重生成', status:'auto', date:'2026-11',
+      desc:'定时任务每天采集真实数据并重新生成静态报告页，回溯值与当日快照严格分区，不写外推、不编涨跌措辞。',
+      tags:['每日采集','静态页重生成','口径铁律'], path:'Desktop\\workbuddy\\提醒\\game-trend-report' },
+    { title:'研发人员工时项目分配表', status:'file', date:'2026-10',
+      desc:'按项目立项代码重填 2026 年 1—9 月全量工时，经过口径调整与对抗性复核（修复 5/5 漏填），规则已沉淀为 timesheet-allocation 技能包。',
+      tags:['1—9 月全量','对抗性复核','Skill 包'], path:'Desktop\\workbuddy\\工时' }
+  ]},
+  { g:'s3', t:'网页与小游戏', d:'能直接玩、直接点、直接发给别人的成品', items:[
+    { title:'HTML5 小游戏大厅', status:'local', date:'2026-08', wide:true, img:'assets/game-hero.png',
+      desc:'三个自做的小游戏合集：泡泡龙、羊了个羊（3D 堆叠三连消除）、合成大西瓜（物理合成）。从玩法逻辑、发射手感到 UI 素材逐轮调试。',
+      tags:['3 款游戏','Canvas','原生 HTML5'], url:'showcase/arcade/index.html' },
+    { title:'实习生招聘 H5 与海报', status:'local', date:'2026-10', wide:true, img:'assets/poster.png',
+      desc:'竖版长图海报经历多轮改版（电竞风 → 明亮卡通 → 真实游戏美术 → 参考图复刻），配在线投递 H5、转发文案与筛选问卷，形成完整招聘物料。',
+      tags:['1080×3050','多轮改版','投递 H5'], url:'showcase/intern/index.html' },
+    { title:'游戏公司小红书招聘账号清单', status:'local', date:'2026-10',
+      desc:'收录 17 家游戏公司的小红书招聘账号，单文件网页带搜索过滤、全宽卡片布局；受反爬影响的账号改用搜索直达链接。',
+      tags:['17 家','搜索过滤','单文件'], url:'showcase/recruit-accounts.html' },
+    { title:'AI 生成音效样音', status:'file', date:'2026-10',
+      desc:'一批 TTS / 音效样音文件：「不想上班」系列的凄惨 BGM、崩溃哀嚎、怨念嘟囔，以及「啊哒啊哒」四个情绪版本。',
+      tags:['8 个 mp3','TTS','情绪版本'], path:'Desktop\\workbuddy\\音乐音效' }
+  ]},
+  { g:'s4', t:'文档与材料', d:'需要正式交付、经得起核查的文字材料', items:[
+    { title:'修狗兵法研发申报材料', status:'file', date:'2026-11',
+      desc:'可行性分析、项目计划书、需求说明书、设计说明书四份 docx。做过全文核查与补图，确保文字描述与实机截图一致，删除与实机不符的内容。',
+      tags:['4 份 docx','图文一致性','全文核查'], path:'Desktop\\workbuddy\\研发申报材料\\修狗兵法' },
+    { title:'实习生军团计划', status:'file', date:'2026-12',
+      desc:'41 人简历汇总、评分表、问卷答卷，以及 1201 面试成果批量整理（9 位同学 15 个文件统一重命名并重新打包）。',
+      tags:['41 人','评分表','成果归档'], path:'Desktop\\workbuddy\\实习生\\实习生军团计划' }
+  ]}
+];
+
+const LABEL = {online:'在线站点',local:'站内预览',auto:'自动运行',file:'文档交付'};
+const BADGE = {online:'b-online',local:'b-local',auto:'b-auto',file:'b-file'};
+let filter='all', query='';
+
+function cardHTML(it){
+  const btn = it.url
+    ? `<a class="btn" href="${it.url}" target="_blank" rel="noopener">${it.status==='online'?'打开站点':'打开预览'} <span aria-hidden="true">↗</span></a>`
+    : it.status==='auto'
+      ? `<span class="live"><i></i> 定时任务运行中</span>`
+      : `<button class="btn ghost" data-copy="${it.path.replace(/"/g,'&quot;')}">复制路径</button>`;
+  const extra = it.path ? `<div class="path">${it.path}</div>` : '';
+  const thumb = it.img ? `<div class="thumb"><img src="${it.img}" alt=""><span class="veil"></span></div>` : '';
+  return `<article class="card ${it.wide?'wide':''}" data-s="${it.status}">
+    ${thumb}
+    <div class="body">
+      <div class="row1">
+        <span class="badge ${BADGE[it.status]}">${LABEL[it.status]}</span>
+        <span class="date">${it.date}</span>
+      </div>
+      <h3>${it.title}</h3>
+      <p class="desc">${it.desc}</p>
+      <div class="tags">${(it.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+      <div class="foot">${btn}${extra}</div>
+    </div>
+  </article>`;
+}
+
+function render(){
+  const q = query.trim().toLowerCase();
+  let total = 0;
+  const html = DATA.map((sec,i)=>{
+    if(filter!=='all' && sec.g!==filter) return '';
+    const items = sec.items.filter(it=>{
+      if(!q) return true;
+      return (it.title+it.desc+(it.tags||[]).join('')+sec.t).toLowerCase().includes(q);
+    });
+    if(!items.length) return '';
+    total += items.length;
+    return `<section id="${sec.g}">
+      <div class="sec-head"><span class="sec-num">${String(i+1).padStart(2,'0')}</span><h2>${sec.t}</h2></div>
+      <p class="sec-desc">${sec.d} · ${items.length} 项</p>
+      <div class="grid">${items.map(cardHTML).join('')}</div>
+    </section>`;
+  }).join('');
+  const app = document.getElementById('app');
+  app.innerHTML = html || `<div class="empty">没有匹配的成果，换个关键词试试。</div>`;
+  if(q || filter!=='all'){
+    const c=document.createElement('div');
+    c.className='count';
+    c.textContent=`当前显示 ${total} 项成果`;
+    app.appendChild(c);
+  }
+}
+
+document.getElementById('chips').addEventListener('click',e=>{
+  const b=e.target.closest('.chip'); if(!b) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  b.classList.add('on'); filter=b.dataset.f; render();
+});
+document.getElementById('q').addEventListener('input',e=>{query=e.target.value;render()});
+document.getElementById('app').addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]'); if(!b) return;
+  const txt=b.dataset.copy;
+  navigator.clipboard.writeText(txt).then(()=>{
+    const old=b.textContent; b.textContent='已复制 ✓';
+    setTimeout(()=>b.textContent=old,1400);
+  }).catch(()=>{ b.textContent='请手动复制'; });
+});
+render();
+</script>
+</body>
+</html>
