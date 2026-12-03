@@ -69,6 +69,9 @@
   .thumb{position:relative;overflow:hidden;background:linear-gradient(135deg,#e9edfb,#dfe7f7)}
   .card.wide .thumb{width:38%;flex:none}
   .thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+  .card.wide.poster-card{min-height:360px}
+  .card.wide.poster-card .thumb{width:30%;background:#0d2b5e}
+  .card.wide.poster-card .thumb img{object-fit:contain;padding:14px}
   .card:hover .thumb img{transform:scale(1.045)}
   .thumb .veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,26,53,.05),transparent 60%)}
   .body{padding:20px 22px 19px;flex:1;display:flex;flex-direction:column;min-width:0}
@@ -125,6 +128,8 @@
     .grid{grid-template-columns:1fr}
     .card.wide{flex-direction:column;min-height:0}
     .card.wide .thumb{width:100%;height:190px}
+    .card.wide.poster-card .thumb{width:100%;height:420px;background:#0d2b5e}
+    .card.wide.poster-card .thumb img{object-fit:contain;padding:12px}
     .nav{display:none}
     .search{margin-left:0;width:100%}
     .search input,.search input:focus{width:100%}
@@ -224,9 +229,9 @@ const DATA = [
     { title:'HTML5 小游戏大厅', status:'local', date:'2026-08', wide:true, img:'assets/game-hero.png',
       desc:'三个自做的小游戏合集：泡泡龙、羊了个羊（3D 堆叠三连消除）、合成大西瓜（物理合成）。从玩法逻辑、发射手感到 UI 素材逐轮调试。',
       tags:['3 款游戏','Canvas','原生 HTML5'], url:'showcase/arcade/index.html' },
-    { title:'实习生招聘 H5 与海报', status:'local', date:'2026-10', wide:true, img:'assets/poster.png',
-      desc:'竖版长图海报经历多轮改版（电竞风 → 明亮卡通 → 真实游戏美术 → 参考图复刻），配在线投递 H5、转发文案与筛选问卷，形成完整招聘物料。',
-      tags:['1080×3050','多轮改版','投递 H5'], url:'showcase/intern/index.html' },
+    { title:'实习生招聘 H5 与海报', status:'local', date:'2026-10', wide:true, poster:true, img:'assets/poster.png', posterUrl:'assets/poster.png',
+      desc:'竖版招募海报「实习生组团招募 · 创新塔防新项目」，从电竞风、明亮卡通到真实游戏美术多轮改版定稿；配在线投递 H5、转发文案与筛选问卷，形成完整招聘物料。',
+      tags:['组团招募','多轮改版','投递 H5'], url:'showcase/intern/index.html' },
     { title:'游戏公司小红书招聘账号清单', status:'local', date:'2026-10',
       desc:'收录 17 家游戏公司的小红书招聘账号，单文件网页带搜索过滤、全宽卡片布局；受反爬影响的账号改用搜索直达链接。',
       tags:['17 家','搜索过滤','单文件'], url:'showcase/recruit-accounts.html' },
@@ -255,8 +260,9 @@ function cardHTML(it){
       ? `<span class="live"><i></i> 定时任务运行中</span>`
       : `<button class="btn ghost" data-copy="${it.path.replace(/"/g,'&quot;')}">复制路径</button>`;
   const extra = it.path ? `<div class="path">${it.path}</div>` : '';
+  const posterBtn = it.posterUrl ? `<a class="btn ghost" href="${it.posterUrl}" target="_blank" rel="noopener">查看完整海报 <span aria-hidden="true">↗</span></a>` : '';
   const thumb = it.img ? `<div class="thumb"><img src="${it.img}" alt=""><span class="veil"></span></div>` : '';
-  return `<article class="card ${it.wide?'wide':''}" data-s="${it.status}">
+  return `<article class="card ${it.wide?'wide':''} ${it.poster?'poster-card':''}" data-s="${it.status}">
     ${thumb}
     <div class="body">
       <div class="row1">
@@ -266,7 +272,7 @@ function cardHTML(it){
       <h3>${it.title}</h3>
       <p class="desc">${it.desc}</p>
       <div class="tags">${(it.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}</div>
-      <div class="foot">${btn}${extra}</div>
+      <div class="foot">${btn}${posterBtn}${extra}</div>
     </div>
   </article>`;
 }
