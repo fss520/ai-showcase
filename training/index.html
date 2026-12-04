@@ -58,13 +58,13 @@
   .mind .m h4{font-size:15px;margin:8px 0 8px;line-height:1.5}
   .mind .m p{font-size:12.7px;color:var(--ink2);line-height:1.75}
 
-  /* cases */
-  .case{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 19px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;transition:.18s}
-  .case:hover{border-color:#c3cff0;transform:translateY(-2px)}
-  .case .tag{font-size:11px;font-weight:600;color:var(--online);background:#e4f6ee;padding:2px 8px;border-radius:5px;align-self:flex-start}
-  .case h3{font-size:14.5px;font-weight:670}
-  .case p{font-size:12.6px;color:var(--ink2);line-height:1.7;flex:1}
-  .case .go{font-size:12.5px;color:var(--brand);font-weight:600}
+  /* single entry link */
+  .entry{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);transition:.18s}
+  .entry:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(20,30,60,.08),0 18px 44px rgba(20,30,60,.12)}
+  .entry-k{font-size:11px;font-weight:600;color:var(--online);letter-spacing:.5px}
+  .entry-t{font-size:19px;font-weight:700;margin:4px 0}
+  .entry-u{font-size:12.5px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all}
+  .entry-go{flex:none;font-size:13px;font-weight:600;color:var(--brand);background:#eef2fe;border-radius:8px;padding:9px 16px}
   .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .lnk{font-size:12px;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;padding:5px 11px;border-radius:7px;transition:.18s}
   .lnk:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
@@ -90,7 +90,8 @@
 
   @media(max-width:860px){
     .wrap{padding:0 16px}
-    .grid2,.grid3,.mind{grid-template-columns:1fr}
+    .grid2,.mind{grid-template-columns:1fr}
+    .entry{flex-direction:column;align-items:flex-start;gap:14px}
     .nav{display:none}
   }
 </style>
@@ -114,16 +115,15 @@
 
   <section id="s1">
     <div class="sec-head"><span class="sec-num">01</span><h2>演示我的成果</h2></div>
-    <p class="sec-desc">开场直接投屏，每个点开讲三句：这是什么、数据从哪来、多久更新一次。全部是当前可访问的在线站，不用现场登录任何系统。</p>
-    <div class="grid3">
-      <a class="case" href="https://fss520.github.io/game-trend-report/" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>海内外游戏玩法品类趋势报告站</h3><p>分地区 + 时间轴的多维趋势可视化，12 个品类配色成体系，数据由真实采集脚本生成。</p><span class="go">打开 ↗</span></a>
-      <a class="case" href="https://fss520.github.io/game-trends/" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>游戏趋势日报</h3><p>每日简报、微小 / 抖小 TOP100、素材榜与各品类趋势，定时任务每天自动重生成。</p><span class="go">打开 ↗</span></a>
-      <a class="case" href="https://fss520.github.io/game-reviews/index.html" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>游戏测评档案</h3><p>「玩过、拆过、量过的游戏，都在这里」，把试玩与拆解记录按条目归档。</p><span class="go">打开 ↗</span></a>
-      <a class="case" href="https://16e5e86178424677b10efca0126fd9b0.bj5.agentos-app.net" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>狼人杀 · 角色设计画廊</h3><p>10 个项目组的角色方案，按组分栏、按风格切换查看立绘，适合给美术和企划看。</p><span class="go">打开 ↗</span></a>
-      <a class="case" href="https://fss520.github.io/game-reviews/boke/" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>细胞 + 修狗团队简介</h3><p>一份 Word 团队整理材料变成的在线页，演示「文档也能直接发链接」。</p><span class="go">打开 ↗</span></a>
-      <a class="case" href="https://fss520.github.io/wb-showcase/" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>WorkBuddy 成果展厅</h3><p>把十几项成果按用途集中、每条带跳转，本身就是「集中展示 + 上线」的完整样例。</p><span class="go">打开 ↗</span></a>
-    </div>
-    <div class="evi" style="margin-top:16px"><b>衔接话术：</b>「这些不是不同团队做的，是同一个人用同一套方式，四个月里一个一个攒出来的。下面讲这套方式。」</div>
+    <p class="sec-desc">开场直接打开成果展厅，做过的东西都按用途集中在里面，每条都能点开。</p>
+    <a class="entry" href="https://fss520.github.io/wb-showcase/" target="_blank" rel="noopener">
+      <div>
+        <div class="entry-k">在线 · 全部成果</div>
+        <div class="entry-t">WorkBuddy 成果展厅</div>
+        <div class="entry-u">https://fss520.github.io/wb-showcase/</div>
+      </div>
+      <span class="entry-go">打开 ↗</span>
+    </a>
   </section>
 
   <section id="s2">
