@@ -20,50 +20,22 @@
   .topbar .wrap{display:flex;align-items:center;gap:22px;height:60px}
   .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;white-space:nowrap}
   .logo .dot{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#3d55c8,#8a6cf0);flex:none}
-  .nav{display:flex;gap:17px;overflow-x:auto;scrollbar-width:none}
+  .nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
   .nav::-webkit-scrollbar{display:none}
   .nav a{font-size:13px;color:var(--ink2);white-space:nowrap}
   .nav a:hover{color:var(--brand)}
   .back{margin-left:auto;font-size:12.5px;color:var(--brand);white-space:nowrap;font-weight:600}
 
-  header{background:linear-gradient(135deg,#111a35,#26336b);color:#fff;padding:54px 0 44px;position:relative;overflow:hidden}
-  header:before{content:"";position:absolute;inset:0;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:44px 44px}
-  header .wrap{position:relative}
-  .eyebrow{font-size:12px;letter-spacing:2px;color:#a9baf5;font-weight:600}
-  h1{font-size:clamp(30px,4.6vw,46px);line-height:1.22;letter-spacing:-1px;margin:16px 0 14px;font-weight:750}
-  .lead{font-size:16px;color:#c6d0ec;max-width:740px}
-  .lead b{color:#fff}
-  .kpis{display:flex;gap:42px;margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16);flex-wrap:wrap}
-  .kpi .n{font-size:27px;font-weight:700;line-height:1.1}
-  .kpi .n span{font-size:14px;color:#a9baf5;font-weight:500;margin-left:3px}
-  .kpi .l{font-size:12px;color:#9eadd6;margin-top:5px}
-
-  main{padding:8px 0 40px}
-  section{padding-top:42px;scroll-margin-top:76px}
+  main{padding:30px 0 40px}
+  section{padding-top:38px;scroll-margin-top:76px}
+  section:first-child{padding-top:0}
   .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
   .sec-num{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:2px}
   .sec-head h2{font-size:23px;font-weight:700;letter-spacing:-.4px}
-  .part{font-size:11.5px;font-weight:700;color:#fff;background:var(--brand);padding:3px 10px;border-radius:6px;letter-spacing:.5px}
-  .part.p2{background:var(--violet)}
-  .part.p3{background:var(--online)}
   .sec-desc{font-size:13.5px;color:var(--ink3);margin-bottom:20px;max-width:780px}
 
   .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
-  .box h3{font-size:15.5px;font-weight:680;margin-bottom:8px}
-  .box p{font-size:13.3px;color:var(--ink2);line-height:1.75}
-  .box .idx{font-size:11.5px;font-weight:700;color:var(--brand);letter-spacing:1px;display:block;margin-bottom:9px}
-
-  /* three-part overview */
-  .flow3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .f3{background:#fff;border:1px solid var(--line);border-top:4px solid var(--brand);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
-  .f3:nth-child(2){border-top-color:var(--violet)}
-  .f3:nth-child(3){border-top-color:var(--online)}
-  .f3 .n{font-size:11.5px;font-weight:700;letter-spacing:1.5px;color:var(--ink3)}
-  .f3 h3{font-size:17px;margin:8px 0 8px}
-  .f3 p{font-size:13px;color:var(--ink2);line-height:1.75}
-  .f3 a{display:inline-block;margin-top:11px;font-size:12.5px;color:var(--brand);font-weight:600}
 
   /* workflow */
   .wf{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:14px}
@@ -86,32 +58,19 @@
   .mind .m h4{font-size:15px;margin:8px 0 8px;line-height:1.5}
   .mind .m p{font-size:12.7px;color:var(--ink2);line-height:1.75}
 
-  /* cases / agenda */
+  /* cases */
   .case{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 19px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px;transition:.18s}
   .case:hover{border-color:#c3cff0;transform:translateY(-2px)}
   .case .tag{font-size:11px;font-weight:600;color:var(--online);background:#e4f6ee;padding:2px 8px;border-radius:5px;align-self:flex-start}
   .case h3{font-size:14.5px;font-weight:670}
   .case p{font-size:12.6px;color:var(--ink2);line-height:1.7;flex:1}
   .case .go{font-size:12.5px;color:var(--brand);font-weight:600}
-  .prep{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  .prep li{list-style:none;background:#fff;border:1px solid var(--line);border-left:3px solid var(--brand2);border-radius:10px;padding:13px 18px;font-size:13.2px;color:var(--ink2)}
-  .prep b{color:var(--ink);font-weight:650}
-
-  .agenda{display:flex;flex-direction:column;gap:14px}
-  .slot{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);display:grid;grid-template-columns:116px 1fr;overflow:hidden}
-  .slot .time{background:#f7f9fe;border-right:1px solid var(--line);padding:20px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px}
-  .slot .time .r{font-size:19px;font-weight:700;color:var(--brand);font-variant-numeric:tabular-nums}
-  .slot .time .d{font-size:11.5px;color:var(--ink3)}
-  .slot .c{padding:19px 24px}
-  .slot h3{font-size:16.5px;font-weight:680;margin-bottom:7px}
-  .slot .what{font-size:13.2px;color:var(--ink2);line-height:1.75}
-  .slot .demo{margin-top:10px;font-size:12.7px;color:var(--ink2);background:#f7f9fe;border-radius:8px;padding:9px 12px;line-height:1.7}
-  .slot .demo b{color:var(--brand);font-weight:650}
-  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .lnk{font-size:12px;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;padding:5px 11px;border-radius:7px;transition:.18s}
   .lnk:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
   .lnk.ext:after{content:" ↗"}
 
+  /* prompts */
   .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
   .prompt .ph{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
   .prompt .ph h3{font-size:14.5px;font-weight:680;flex:1}
@@ -119,29 +78,20 @@
   .copy:hover{background:var(--brand);color:#fff}
   .prompt pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;font-size:12.6px;line-height:1.85;color:var(--ink2);padding:16px 18px;background:#fcfdff;margin:0}
 
+  /* pitfalls */
   .pit{list-style:none;counter-reset:pit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
   .pit li{counter-increment:pit;display:flex;gap:14px;padding:14px 20px;border-top:1px solid #f0f2f7;font-size:13.2px;color:var(--ink2);line-height:1.7}
   .pit li:first-child{border-top:0}
   .pit li:before{content:counter(pit,decimal-leading-zero);flex:none;font-size:11.5px;font-weight:700;color:var(--warn);letter-spacing:1px;padding-top:2px}
   .pit b{color:var(--ink);font-weight:650}
-  .task{background:linear-gradient(135deg,#eef2fe,#f7f9fe);border:1px solid #dfe6fb;border-radius:14px;padding:22px 24px}
-  .task h3{font-size:15px;margin-bottom:10px}
-  .task ol{margin-left:18px;font-size:13.3px;color:var(--ink2);line-height:1.9}
-  .five{list-style:none;counter-reset:f;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-  .five li{counter-increment:f;display:flex;gap:15px;padding:13px 20px;border-top:1px solid #f0f2f7;font-size:13.2px;color:var(--ink2)}
-  .five li:first-child{border-top:0}
-  .five li:before{content:counter(f,decimal-leading-zero);flex:none;font-size:11.5px;font-weight:700;color:var(--brand);padding-top:2px}
 
   footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font-size:12.5px;color:var(--ink3)}
   footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
   @media(max-width:860px){
     .wrap{padding:0 16px}
-    .grid2,.grid3,.flow3,.mind,.prep{grid-template-columns:1fr}
-    .slot{grid-template-columns:1fr}
-    .slot .time{flex-direction:row;align-items:center;gap:12px;border-right:0;border-bottom:1px solid var(--line);padding:12px 18px}
+    .grid2,.grid3,.mind{grid-template-columns:1fr}
     .nav{display:none}
-    .kpis{gap:22px}
   }
 </style>
 </head>
@@ -151,51 +101,19 @@
   <div class="wrap">
     <div class="logo"><span class="dot"></span> AI 试用培训</div>
     <nav class="nav">
-      <a href="#s0">怎么讲</a>
       <a href="#s1">演示成果</a>
       <a href="#s2">我的工作流</a>
-      <a href="#s3">场景实操</a>
-      <a href="#s4">提示词</a>
-      <a href="#s5">避坑</a>
-      <a href="#s6">课后</a>
-      <a href="#s7">上线速查</a>
+      <a href="#s3">提示词</a>
+      <a href="#s4">避坑</a>
     </nav>
     <a class="back" href="../index.html">← 返回成果展厅</a>
   </div>
 </div>
 
-<header>
-  <div class="wrap">
-    <div class="eyebrow">AI TRIAL WORKSHOP · 面向企划 / 项目 / 职能部门</div>
-    <h1>从写文档到发链接</h1>
-    <p class="lead">先演示做过的东西，再讲<b>我到底怎么用 AI</b>，最后按你们手上的场景落地。不讲功能清单，只讲一套能抄走的工作方式。</p>
-    <div class="kpis">
-      <div class="kpi"><div class="n">3<span>段式</span></div><div class="l">成果 → 工作流 → 场景实操</div></div>
-      <div class="kpi"><div class="n">7<span>条经验</span></div><div class="l">从工具链到权限授权</div></div>
-      <div class="kpi"><div class="n">90<span>分钟</span></div><div class="l">标准时长，可裁剪</div></div>
-      <div class="kpi"><div class="n">6<span>个在线站</span></div><div class="l">全部可直接点开演示</div></div>
-    </div>
-  </div>
-</header>
-
 <main class="wrap">
 
-  <section id="s0">
-    <div class="sec-head"><span class="sec-num">00</span><h2>这次怎么讲</h2></div>
-    <p class="sec-desc">给非技术部门做 AI 培训，最容易失败的是「功能巡演」——讲完一堆能力，没人知道自己明天该干嘛。所以按岗位任务走，不按功能走。</p>
-    <div class="flow3">
-      <div class="f3"><div class="n">PART 1 · 约 15 分钟</div><h3>演示我的成果</h3><p>先看成品，不讲原理。连开几个已上线的网页和文档，建立「AI 交付的是完整可用的东西」这个认知。</p><a href="#s1">看案例库 ↓</a></div>
-      <div class="f3"><div class="n">PART 2 · 约 25 分钟</div><h3>讲我的 AI 使用工作流</h3><p>工具链、文件夹习惯、四条使用心法、表格联动、上线方式、授权范围、成长曲线。这是全场最值钱的部分。</p><a href="#s2">看 7 条经验 ↓</a></div>
-      <div class="f3"><div class="n">PART 3 · 约 50 分钟</div><h3>按你们的场景实操</h3><p>文档 / 表格 / 看板 / 上线四个模块，每个现场跑一遍，用参训部门自己的脱敏材料，最后每人领一个试用任务。</p><a href="#s3">看 90 分钟议程 ↓</a></div>
-    </div>
-    <div class="grid2" style="margin-top:16px">
-      <div class="box"><span class="idx">讲法 01</span><h3>必须现场跑，用他们自己的材料</h3><p>看我做好的成品只能建立信心；看自己那份脱敏表格被填完、被复核，才会真的用。提前收 2–3 份样本，比准备 30 页 PPT 有用。</p></div>
-      <div class="box"><span class="idx">讲法 02</span><h3>带走「能抄的东西」</h3><p>四段提示词模板、一份口径确认清单、一个复核习惯。否则听完点头，回去打开对话框还是不知道第一句说什么。</p></div>
-    </div>
-  </section>
-
   <section id="s1">
-    <div class="sec-head"><span class="part">PART 1</span><h2>演示我的成果</h2></div>
+    <div class="sec-head"><span class="sec-num">01</span><h2>演示我的成果</h2></div>
     <p class="sec-desc">开场直接投屏，每个点开讲三句：这是什么、数据从哪来、多久更新一次。全部是当前可访问的在线站，不用现场登录任何系统。</p>
     <div class="grid3">
       <a class="case" href="https://fss520.github.io/game-trend-report/" target="_blank" rel="noopener"><span class="tag">在线 · 200</span><h3>海内外游戏玩法品类趋势报告站</h3><p>分地区 + 时间轴的多维趋势可视化，12 个品类配色成体系，数据由真实采集脚本生成。</p><span class="go">打开 ↗</span></a>
@@ -209,7 +127,7 @@
   </section>
 
   <section id="s2">
-    <div class="sec-head"><span class="part p2">PART 2</span><h2>我的 AI 使用工作流</h2></div>
+    <div class="sec-head"><span class="sec-num">02</span><h2>我的 AI 使用工作流</h2></div>
     <p class="sec-desc">七条经验，从工具到心法到授权。建议按原话讲，比包装成方法论更有说服力。</p>
 
     <div class="wf">
@@ -240,7 +158,7 @@
       <div class="wh"><span class="no">04</span><h3>表格 / 文档类工作：本地、线上都能联动</h3></div>
       <p>不是只能处理本地文件，在线表格和本地 Excel / Word 可以互相拉通：从在线表取数写进本地模板，本地生成的文档再整理成在线页。</p>
       <div class="evi"><b>真实案例：</b>腾讯文档在线表「报名问卷办公室公用」（47 人）→ 本地邀请模板 CSV，并做逐行 diff 核对；本地 Excel 工时表与立项代码映射 → Word 申报材料；一份团队整理 docx → 在线网页。</div>
-      <div class="links" style="margin-top:12px"><a class="lnk ext" href="https://fss520.github.io/wb-showcase/showcase/data-viz.html" target="_blank" rel="noopener">数据报表可视化</a><a class="lnk ext" href="https://fss520.github.io/wb-showcase/showcase/roster-check.html" target="_blank" rel="noopener">一致性核对报告</a><a class="lnk ext" href="https://fss520.github.io/game-reviews/boke/" target="_blank" rel="noopener">文档转在线页</a></div>
+      <div class="links"><a class="lnk ext" href="https://fss520.github.io/wb-showcase/showcase/data-viz.html" target="_blank" rel="noopener">数据报表可视化</a><a class="lnk ext" href="https://fss520.github.io/wb-showcase/showcase/roster-check.html" target="_blank" rel="noopener">一致性核对报告</a><a class="lnk ext" href="https://fss520.github.io/game-reviews/boke/" target="_blank" rel="noopener">文档转在线页</a></div>
     </div>
 
     <div class="wf">
@@ -264,68 +182,7 @@
   </section>
 
   <section id="s3">
-    <div class="sec-head"><span class="part p3">PART 3</span><h2>按你们的场景实操 · 90 分钟议程</h2></div>
-    <p class="sec-desc">把工作流落到四个真实痛点上：写策划文档、做各种表格（企划部尤其多）、看板、发链接。每个模块 = 讲 5′ + 现场演示 8′ + 提问 2′。</p>
-    <ul class="prep" style="margin-bottom:18px">
-      <li><b>收样本：</b>提前要 1 份策划草稿、1 张多 sheet 真实表格、1 个想发出去的页面，<b>全部脱敏</b>。</li>
-      <li><b>验网络：</b>确认会议室能打开上面 6 个在线站；打不开就备本地副本，别现场调试。</li>
-      <li><b>备可发布页面：</b>上线演示用现成文件夹现场推，避免临时建仓库、等构建冷场。</li>
-      <li><b>先定口径：</b>演示表格的口径提前跟业务确认一次，别在台上被追问「这数为啥不一样」。</li>
-    </ul>
-    <div class="agenda">
-      <div class="slot">
-        <div class="time"><span class="r">00–15</span><span class="d">成果 + 工作流</span></div>
-        <div class="c"><h3>先演示，再讲七条经验</h3>
-          <p class="what">按 Part 1 / Part 2 顺序走完，把「文件夹分类」「对抗性审查」「人为验收」「不好用就换」这四条讲透，后面实操会反复回扣。</p>
-          <div class="demo"><b>现场演示：</b>打开成果展厅，现场展示目录分类怎么变成网页分组；再拿一张表让 AI 自己复核，演示「自己检查自己」。</div>
-          <div class="links"><a class="lnk ext" href="https://fss520.github.io/wb-showcase/" target="_blank" rel="noopener">成果展厅</a><a class="lnk" href="#s2">回到工作流 ↓</a></div>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="time"><span class="r">15–30</span><span class="d">模块一 · 策划文档</span></div>
-        <div class="c"><h3>给材料 → 出结构化文档 → 图文一致性核查</h3>
-          <p class="what">重点不是文采，是<b>结构对齐、不编数据、图和文字对得上</b>。真实案例：4 份研发申报材料（含嵌套表、脑图、流程图）、团队情况整理、报告维度清单。</p>
-          <div class="demo"><b>现场演示：</b>拿一份策划草稿，先让 AI 复述模板结构 → 生成大纲 → 补正文；再故意放一句与素材不符的描述，演示怎么让它自己核查出来。</div>
-          <div class="links"><a class="lnk ext" href="https://fss520.github.io/game-reviews/boke/" target="_blank" rel="noopener">团队情况整理</a><a class="lnk" href="#s4">跳到提示词模板</a></div>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="time"><span class="r">30–55</span><span class="d">模块二 · 表格（重点）</span></div>
-        <div class="c"><h3>口径先钉死 → 批量生成 / 清洗 → 对抗性复核</h3>
-          <p class="what">企划部表格多，痛点不是「做一张表」，是<b>同一个口径反复改、多个 sheet 对不上、公式和格式被写坏</b>。真实案例：工时表 1–9 月 5700+ 行、Excel 10 sheets 报表、47 人模板逐行 diff、实习生评分表。</p>
-          <div class="demo"><b>现场演示：</b>改一个口径（例如某项目月度占比），让 AI 重算全表并主动列出「漏填 / 公式损坏 / 筛选范围没同步」的检查结果。</div>
-          <div class="links"><a class="lnk ext" href="https://fss520.github.io/wb-showcase/showcase/data-viz.html" target="_blank" rel="noopener">数据报表可视化</a><a class="lnk ext" href="https://fss520.github.io/wb-showcase/showcase/roster-check.html" target="_blank" rel="noopener">一致性核对报告</a></div>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="time"><span class="r">55–70</span><span class="d">模块三 · 看板</span></div>
-        <div class="c"><h3>表格 → 网页看板，以及「每天自动更新」</h3>
-          <p class="what">看板不是重做一遍数据，是<b>把已有表格换一种给人看的方式</b>；定时任务可以让它每天自己跑，不用有人天天导出。</p>
-          <div class="demo"><b>现场演示：</b>打开趋势日报，指出「每日简报 / 榜单 TOP100 / 素材榜」三块和更新时间；说明它由定时任务每天自动重生成。</div>
-          <div class="links"><a class="lnk ext" href="https://fss520.github.io/game-trends/" target="_blank" rel="noopener">游戏趋势日报</a><a class="lnk ext" href="https://fss520.github.io/game-trend-report/" target="_blank" rel="noopener">分地区趋势看板</a></div>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="time"><span class="r">70–82</span><span class="d">模块四 · 部署上线</span></div>
-        <div class="c"><h3>一句话把文件夹变成别人能点开的链接</h3>
-          <p class="what">用成果展厅底部「如何部署上线」模块当教材。重点：图片、子页面要跟主页面放一起，只写相对路径；<b>发出去之前自己先点一遍</b>。</p>
-          <div class="demo"><b>现场演示：</b>把一个准备好的文件夹现场发布，拿到链接后当场用手机点开，验证每个跳转。这一步现场效果通常最好。</div>
-          <div class="links"><a class="lnk ext" href="https://fss520.github.io/wb-showcase/" target="_blank" rel="noopener">展厅底部的上线模块</a><a class="lnk" href="#s7">跳到 5 句话速查</a></div>
-        </div>
-      </div>
-      <div class="slot">
-        <div class="time"><span class="r">82–90</span><span class="d">收尾 · 上手与边界</span></div>
-        <div class="c"><h3>领任务 + 讲清楚什么不能干</h3>
-          <p class="what">每人认领一个手上的真实任务，一周内交「前后对比」。最后讲边界：口径要人确认、数字不许编、保密数据不进对话、AI 的结论要复核。</p>
-          <div class="demo"><b>现场演示：</b>过一遍避坑清单，用「预算估算值标【待确认】」「与实机不符的描述被删掉」说明「不编」长什么样。</div>
-          <div class="links"><a class="lnk" href="#s5">看避坑清单</a><a class="lnk" href="#s6">看课后任务</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="s4">
-    <div class="sec-head"><span class="sec-num">04</span><h2>可直接抄走的四段提示词</h2></div>
+    <div class="sec-head"><span class="sec-num">03</span><h2>可直接抄走的四段提示词</h2></div>
     <p class="sec-desc">把工作流变成第一句话就能用的东西。点右上角复制，回去把方括号内容换成自己的。</p>
     <div class="grid2">
       <div class="prompt"><div class="ph"><h3>① 写策划 / 申报文档</h3><button class="copy">复制</button></div>
@@ -352,8 +209,8 @@
     </div>
   </section>
 
-  <section id="s5">
-    <div class="sec-head"><span class="sec-num">05</span><h2>避坑清单（都是真踩过的）</h2></div>
+  <section id="s4">
+    <div class="sec-head"><span class="sec-num">04</span><h2>避坑清单（都是真踩过的）</h2></div>
     <p class="sec-desc">这一页比技巧更重要，决定了他们敢不敢把 AI 的结果交出去。</p>
     <ul class="pit">
       <li><b>口径必须先确认。</b>工时表同一个项目占比从固定 50% 改成 38%~52% 区间，重算 5700+ 行；数数看板「新增设备」按天去重和按 cohort 统计会差好几个数。不先问清楚，做越快错越多。</li>
@@ -363,26 +220,6 @@
       <li><b>链接会过期。</b>早先 6 个临时沙箱域名的在线看板现在全部 403。要给同事看的页面用长期地址，发布后定期点一遍。</li>
       <li><b>凭据不进对话。</b>密码、公司 API 密钥放配置或环境变量；授权给工具用登录态即可。公开发布前检查页面里有没有本机路径、内部日志和个人手机号 / 邮箱。</li>
     </ul>
-  </section>
-
-  <section id="s6">
-    <div class="sec-head"><span class="sec-num">06</span><h2>课后试用任务</h2></div>
-    <p class="sec-desc">培训结束不等于试用开始，得留一个一周内能交付的小任务。</p>
-    <div class="task"><h3>每人认领一个自己手上的真实任务，一周内交三样东西</h3>
-      <ol><li>原任务的处理方式说明（原来花多久、卡在哪一步）。</li><li>AI 参与后的产物，附上你确认口径的那段对话记录。</li><li>复核结果：哪些地方 AI 做对了，哪些你改过，有没有它编出来的内容。</li></ol>
-    </div>
-  </section>
-
-  <section id="s7">
-    <div class="sec-head"><span class="sec-num">07</span><h2>上线速查：用户需要做的 5 件事</h2></div>
-    <p class="sec-desc">和成果展厅底部「如何部署上线」模块一致，现场可以直接照着念。</p>
-    <ol class="five">
-      <li>把网页、图片和子页面都放进同一个文件夹，页面里只写相对路径，不要引用本机的绝对路径。</li>
-      <li>对 WorkBuddy 说一句「部署上线」，并指定用哪个托管平台，这里用的是 GitHub Pages。</li>
-      <li>第一次使用时登录并授权 GitHub 账号，让工具拿到创建仓库和推送代码的权限。</li>
-      <li>给站点起个仓库名、确认公开范围，之后的提交、推送、开启 Pages 都由工具完成。</li>
-      <li>拿到在线链接后自己点开逐项检查，确认链接都能打开，再发给同事。</li>
-    </ol>
   </section>
 
 </main>
