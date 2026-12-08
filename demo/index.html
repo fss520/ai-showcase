@@ -96,25 +96,6 @@
   .slide.idea .mind .m h4{font-size:20px;margin:8px 0 10px}
   .slide.idea .mind .m p{font-size:15px;line-height:1.8}
 
-  /* 02 下页（四张卡）：局部收紧保证一屏放完 */
-  .slide.dense .s-head{margin-bottom:4px}
-  .slide.dense .lead{font-size:13px;margin-bottom:8px}
-  .slide.dense .wf-grid{gap:8px}
-  .slide.dense .wf{padding:10px 13px}
-  .slide.dense .wh{margin-bottom:3px}
-  .slide.dense .wh h3{font-size:14px}
-  .slide.dense .wf p{font-size:12.5px;line-height:1.55}
-  .slide.dense .wf .quote{font-size:13px;padding:6px 10px;margin:4px 0;line-height:1.55}
-  .slide.dense .mind{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:4px}
-  .slide.dense .mind .m{padding:6px 9px}
-  .slide.dense .mind .m .k{font-size:9.5px}
-  .slide.dense .mind .m h4{font-size:11.5px;margin:2px 0 3px}
-  .slide.dense .mind .m p{font-size:10.8px;line-height:1.45}
-  .slide.dense .chips{margin-top:6px;gap:5px}
-  .slide.dense .chip2{font-size:11px;padding:2px 7px}
-  .slide.dense .evi,.slide.dense .note{margin-top:5px;font-size:11px;padding:5px 8px}
-  .slide.dense .lnk{font-size:11px;padding:2px 7px}
-
   /* 03 四段提示词 + 参考链接 */
   .p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
@@ -166,7 +147,7 @@
     .kbd{display:none}
     .stage{padding:10px 12px}
     .brandmark{width:100px;right:12px;bottom:68px;opacity:.06}
-    .wf-grid,.p-grid,.mind,.slide.dense .mind,.slide.idea .mind{grid-template-columns:1fr}
+    .wf-grid,.p-grid,.mind,.slide.idea .mind{grid-template-columns:1fr}
     .wf.wide{grid-column:auto}
     .entry{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
     .entry-t{font-size:26px}
@@ -209,8 +190,8 @@
     </section>
 
     <!-- 02 上：工具 / 习惯 -->
-    <section class="slide pair" data-chapter="02 我的工作流 · 上" data-title="我的 AI 使用工作流（上）">
-      <div class="s-head"><span class="s-num">02 / 上</span><h2>我的 AI 使用工作流 · 工具与习惯</h2></div>
+    <section class="slide pair" data-chapter="02 我的工作流 · 工具与习惯" data-title="我的 AI 使用工作流 · 工具与习惯">
+      <div class="s-head"><span class="s-num">02 / 1</span><h2>我的 AI 使用工作流 · 工具与习惯</h2></div>
       <p class="lead">七条经验，从工具到心法到授权。建议按原话讲，比包装成方法论更有说服力。</p>
       <div class="wf-grid">
 
@@ -232,7 +213,7 @@
 
     <!-- 02 中：使用思想单独一页 -->
     <section class="slide idea" data-chapter="02 我的工作流 · 使用思想" data-title="使用思想：四条配套动作">
-      <div class="s-head"><span class="s-num">02 / 中</span><h2>使用思想：我啥也不会，你最好啥都会</h2></div>
+      <div class="s-head"><span class="s-num">02 / 2</span><h2>使用思想：我啥也不会，你最好啥都会</h2></div>
       <p class="lead">不预设自己得先懂，先让工具去查、去跑、去试；真到了工具也搞不定的地方，就找人确认，别硬编。下面四条动作都是这句话的配套。</p>
       <div class="wf wide">
         <div class="quote"><b>「我啥也不会，你最好啥都会；要是你也实在不会，那问问杨总吧。」</b></div>
@@ -245,10 +226,10 @@
       </div>
     </section>
 
-    <!-- 02 下：表格 / 部署 / 授权 / 沉淀 -->
-    <section class="slide dense" data-chapter="02 我的工作流 · 下" data-title="我的 AI 使用工作流（下）">
-      <div class="s-head"><span class="s-num">02 / 下</span><h2>我的 AI 使用工作流 · 落地与收尾</h2></div>
-      <p class="lead">从表格文档、部署上线，到授权范围与长期用法，这四条都是能直接照着做的。</p>
+    <!-- 02 · 3：表格 / 部署 -->
+    <section class="slide pair" data-chapter="02 我的工作流 · 落地与上线" data-title="我的 AI 使用工作流 · 落地与上线">
+      <div class="s-head"><span class="s-num">02 / 3</span><h2>我的 AI 使用工作流 · 落地与上线</h2></div>
+      <p class="lead">表格文档和部署上线这两条，都是能直接照着做的。</p>
       <div class="wf-grid">
 
         <div class="wf">
@@ -264,6 +245,15 @@
           <div class="evi"><b>本机实际做法：</b>系统凭据里存着 GitHub 登录态，AI 全程没见过密码，照样能建仓库、推送、开 Pages、验证链接。效果一样，但凭据不落到对话记录里。</div>
           <div class="note"><b>讲师提醒：</b>授权给工具 ≠ 把账号密码交给 AI。密码、公司 API 密钥不要贴进对话框；公开发布前检查页面里有没有本机路径、内部日志和个人联系方式。</div>
         </div>
+
+      </div>
+    </section>
+
+    <!-- 02 · 4：授权 / 长期使用（单独一页） -->
+    <section class="slide pair" data-chapter="02 我的工作流 · 授权与长期" data-title="授权范围与越用越会用">
+      <div class="s-head"><span class="s-num">02 / 4</span><h2>我的 AI 使用工作流 · 授权与长期</h2></div>
+      <p class="lead">权限按需给、做完回收；用久了把重复做法沉淀下来，遇到瓶颈就找人。</p>
+      <div class="wf-grid">
 
         <div class="wf">
           <div class="wh"><span class="no">06</span><h3>授权权限范围：自己琢磨，按需授权</h3></div>
@@ -354,7 +344,7 @@
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
 const N = slides.length;
-const pageLabels = ['01','02','02','02','03','04'];
+const pageLabels = ['01','02','02','02','02','03','04'];
 let cur = 0;
 const $ = id => document.getElementById(id);
 
