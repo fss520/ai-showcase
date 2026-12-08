@@ -96,6 +96,26 @@
   .slide.idea .mind .m h4{font-size:20px;margin:8px 0 10px}
   .slide.idea .mind .m p{font-size:15px;line-height:1.8}
 
+  /* 00 开场封面 */
+  .slide.cover .cover-eyebrow{font-size:13px;font-weight:700;letter-spacing:3px;color:var(--brand)}
+  .cover-title{font-size:clamp(32px,4.4vw,58px);font-weight:760;letter-spacing:-1.2px;line-height:1.35;margin:18px 0 14px}
+  .cover-title em{font-style:normal;color:var(--brand)}
+  .cover-sub{font-size:17px;color:var(--ink2);line-height:1.8;max-width:1000px}
+  .cover-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:32px}
+  .cover-grid .cg{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .cover-grid .cg .no{font-size:14px;color:var(--ink3);font-weight:600}
+  .cover-grid .cg .yes{font-size:19px;font-weight:720;margin-top:8px}
+  .cover-grid .cg .yes:before{content:"→ ";color:var(--brand)}
+  .cover-grid .cg p{font-size:13.5px;color:var(--ink2);line-height:1.7;margin-top:8px}
+
+  /* 05 收尾 */
+  .end-card{background:linear-gradient(135deg,#3d55c8,#7b5cd6);border-radius:24px;padding:54px 58px;color:#fff;box-shadow:0 18px 50px rgba(61,85,200,.24)}
+  .end-eyebrow{font-size:13px;font-weight:650;letter-spacing:3px;opacity:.82}
+  .end-q{font-size:clamp(32px,4.2vw,56px);font-weight:760;line-height:1.35;margin:22px 0 16px;letter-spacing:-.8px}
+  .end-sub{font-size:clamp(21px,2.5vw,31px);font-weight:650;opacity:.96}
+  .end-rule{width:72px;height:4px;background:rgba(255,255,255,.72);border-radius:4px;margin:28px 0}
+  .end-note{font-size:16px;line-height:1.9;opacity:.88}
+
   /* 03 四段提示词 + 参考链接 */
   .p-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
@@ -155,9 +175,23 @@
     .ctrl{padding:8px 12px;gap:8px}
     .navbtn{padding:7px 10px;font-size:12.5px}
     .toc-list{grid-template-columns:1fr}
+    .cover-grid{grid-template-columns:1fr}
   }
 
-
+  /* 矮屏 / 720p：只收封面与尾页，正文页保持原样 */
+  @media(max-height:820px){
+    .cover-title{font-size:clamp(27px,3.3vw,40px);margin:12px 0 10px}
+    .cover-sub{font-size:15px}
+    .cover-grid{margin-top:20px;gap:10px}
+    .cover-grid .cg{padding:14px 16px}
+    .cover-grid .cg .yes{font-size:16px}
+    .cover-grid .cg p{font-size:12.5px}
+    .end-card{padding:34px 40px}
+    .end-q{font-size:clamp(27px,3.3vw,40px);margin:16px 0 12px}
+    .end-sub{font-size:clamp(18px,2.1vw,25px)}
+    .end-rule{margin:20px 0}
+    .end-note{font-size:14px}
+  }
 </style>
 </head>
 <body>
@@ -174,6 +208,18 @@
   <div class="stage" id="stage">
 
     <div class="brandmark" aria-hidden="true"><img src="../assets/jiamian-logo.png" alt=""></div>
+
+    <!-- 00 开场封面 -->
+    <section class="slide cover" data-chapter="开场" data-title="开场 · 文科生 HR 能用 AI 做到什么">
+      <div class="cover-eyebrow">AI 使用演示 · 开场</div>
+      <h1 class="cover-title">一个不会写代码、不会画画、不懂业务的<br><em>文科生 HR</em>，能用 AI 做到哪些东西？</h1>
+      <p class="cover-sub">下面的成果、工作流和提示词，都来自真实使用记录；不需要先学会，先派活就行。</p>
+      <div class="cover-grid">
+        <div class="cg"><div class="no">不会写代码</div><div class="yes">网页、看板、小游戏</div><p>成果展厅里能点开的页面，都是一句话让 AI 做出来并部署上线的。</p></div>
+        <div class="cg"><div class="no">不会画画</div><div class="yes">海报、角色设计</div><p>招聘海报、狼人杀角色画廊，靠描述和反复磋磨定稿。</p></div>
+        <div class="cg"><div class="no">不懂业务</div><div class="yes">数据报表、行业分析</div><p>先让 AI 复述口径，确认后再动手；数字不许编，缺的写「未取到」。</p></div>
+      </div>
+    </section>
 
     <!-- 01 演示我的成果 -->
     <section class="slide" data-chapter="01 演示成果" data-title="演示我的成果">
@@ -321,13 +367,24 @@
       </ul>
     </section>
 
+    <!-- 05 收尾 -->
+    <section class="slide ending" data-chapter="收尾" data-title="收尾 · 人人都可以当老板">
+      <div class="end-card">
+        <div class="end-eyebrow">AI 使用演示 · 收尾</div>
+        <div class="end-q">这免费 cos 老板的机会，<br>你不要吗？</div>
+        <div class="end-sub">AI 时代，人人都可以当老板</div>
+        <div class="end-rule"></div>
+        <div class="end-note">不用先学会，先派活；不会就问，做错就改，卡住就找人。<br>从今天挑一件最烦的活，交给 AI 试一次。</div>
+      </div>
+    </section>
+
   </div>
 
   <div class="ctrl">
     <button class="navbtn" id="prev">← 上一页</button>
     <button class="navbtn ghost" id="tocBtn">目录</button>
     <div class="prog"><div class="prog-bar" id="bar"></div></div>
-    <span class="pg" id="pg" title="点开目录">01 / 04</span>
+    <span class="pg" id="pg" title="点开目录">封面</span>
     <button class="navbtn" id="next">下一页 →</button>
     <button class="navbtn ghost" id="full">全屏</button>
   </div>
@@ -344,7 +401,7 @@
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
 const N = slides.length;
-const pageLabels = ['01','02','02','02','02','03','04'];
+const pageLabels = ['封面','01 / 04','02 / 04','02 / 04','02 / 04','02 / 04','03 / 04','04 / 04','结束'];
 let cur = 0;
 const $ = id => document.getElementById(id);
 
@@ -352,7 +409,7 @@ function go(n){
   cur = Math.max(0, Math.min(N-1, n));
   slides.forEach((s,i)=>s.classList.toggle('on', i===cur));
   $('chapter').textContent = slides[cur].dataset.chapter || '';
-  $('pg').textContent = pageLabels[cur] + ' / 04';
+  $('pg').textContent = pageLabels[cur];
   $('bar').style.width = ((cur+1)/N*100) + '%';
   $('prev').disabled = cur===0;
   $('next').disabled = cur===N-1;
