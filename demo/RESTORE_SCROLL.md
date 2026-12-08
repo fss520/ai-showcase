@@ -2,7 +2,7 @@
 
 ## 现在是什么
 
-- `demo/index.html`：当前线上页，PPT 式翻页版，共 5 页 —— 01 / 03 / 04 各一页；02「我的 AI 使用工作流」内容较多，拆成「上」「下」两页。
+- `demo/index.html`：当前线上页，PPT 式翻页版，共 **6 页** —— 01 / 03 / 04 各一页；02「我的 AI 使用工作流」拆成「上（工具与习惯）」「中（使用思想，单独一页）」「下（落地与收尾）」三页。页码按**章节**显示 `01 / 04`～`04 / 04`，不是物理页数。
 - `demo/scroll.html`：上一版「一页往下滚到底」的版本，**这是要恢复时用的文件**。
 - 线上地址：
   - 翻页版 https://fss520.github.io/ai-showcase/demo/
@@ -14,7 +14,7 @@
 | --- | --- |
 | `bf632f1` | 翻页前的滚动版最后一版：提示词模块新增抖音视频参考链接 |
 | `29c9614` | 首次改成 PPT 翻页版，17 页，并备份出 `scroll.html` |
-| `1d62f36` 起 | 翻页版定为 5 页：01 / 02 上 / 02 下 / 03 / 04；后续迭代（加公司 logo、放宽布局）以 `git log --oneline -- demo/index.html` 为准 |
+| `1d62f36` 起 | 翻页版 5 页 → 加公司 logo 与放宽布局 → 现为 6 页（「使用思想」单独成页）；具体提交以 `git log --oneline -- demo/index.html` 为准 |
 
 核对结论：`bf632f1:demo/index.html` 与 `demo/scroll.html` **内容完全一致**，仅 CRLF / LF 行尾差异。两者均为 255 行，标题为 `AI 使用演示 · 我的工作流与成果`。
 
@@ -47,11 +47,11 @@ diff -q <(tr -d '\r' < /tmp/old_demo.html) <(tr -d '\r' < demo/scroll.html)
 
 ## 反向：从滚动版切回翻页版
 
-翻页版的完整代码在 `29c9614`（17 页）及之后的 5 页版提交里：
+翻页版的完整代码在 `29c9614`（17 页）及之后各版提交里：
 
 ```bash
 git log --oneline -- demo/index.html                # 查看翻页版各次提交号
-git show 1d62f36:demo/index.html > demo/index.html  # 取某个 5 页版提交
+git show 1d62f36:demo/index.html > demo/index.html  # 取某个翻页版提交（换成最新提交号即为当前版）
 git add demo/index.html && git commit -m "切回翻页版" && git push origin main
 ```
 

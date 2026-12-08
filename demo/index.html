@@ -78,7 +78,25 @@
   .lnk:hover{background:var(--brand);color:#fff}
   .lnk.ext:after{content:" ↗"}
 
-  /* 02 上页内容最密：局部收紧 + 四条心法横排，保证一屏放完 */
+  /* 02 上：工具与习惯两张卡，单独成页后放大撑开 */
+  .slide.pair .wf-grid{gap:20px}
+  .slide.pair .wf{padding:26px 30px}
+  .slide.pair .wh h3{font-size:20px}
+  .slide.pair .wf p{font-size:17px;line-height:1.85}
+  .slide.pair .chips{margin-top:14px;gap:10px}
+  .slide.pair .chip2{font-size:14px;padding:7px 14px}
+  .slide.pair .evi,.slide.pair .note{margin-top:14px;font-size:15px;padding:12px 16px;line-height:1.75}
+
+  /* 02 中：使用思想单独一页，原话做主视觉，四条心法放大成 2×2 */
+  .slide.idea .wf{padding:26px 30px}
+  .slide.idea .wf .quote{font-size:26px;line-height:1.7;padding:24px 30px;margin:0 0 18px;color:#3f3060}
+  .slide.idea .mind{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:0}
+  .slide.idea .mind .m{padding:20px 24px;background:#fff;border-radius:13px}
+  .slide.idea .mind .m .k{font-size:12.5px}
+  .slide.idea .mind .m h4{font-size:20px;margin:8px 0 10px}
+  .slide.idea .mind .m p{font-size:15px;line-height:1.8}
+
+  /* 02 下页（四张卡）：局部收紧保证一屏放完 */
   .slide.dense .s-head{margin-bottom:4px}
   .slide.dense .lead{font-size:13px;margin-bottom:8px}
   .slide.dense .wf-grid{gap:8px}
@@ -148,7 +166,7 @@
     .kbd{display:none}
     .stage{padding:10px 12px}
     .brandmark{width:100px;right:12px;bottom:68px;opacity:.06}
-    .wf-grid,.p-grid,.mind,.slide.dense .mind{grid-template-columns:1fr}
+    .wf-grid,.p-grid,.mind,.slide.dense .mind,.slide.idea .mind{grid-template-columns:1fr}
     .wf.wide{grid-column:auto}
     .entry{flex-direction:column;align-items:flex-start;gap:14px;padding:22px}
     .entry-t{font-size:26px}
@@ -190,9 +208,9 @@
       </a>
     </section>
 
-    <!-- 02 上：工具 / 习惯 / 使用思想 -->
-    <section class="slide dense" data-chapter="02 我的工作流" data-title="我的 AI 使用工作流（上）">
-      <div class="s-head"><span class="s-num">02</span><h2>我的 AI 使用工作流 · 上</h2></div>
+    <!-- 02 上：工具 / 习惯 -->
+    <section class="slide pair" data-chapter="02 我的工作流 · 上" data-title="我的 AI 使用工作流（上）">
+      <div class="s-head"><span class="s-num">02 / 上</span><h2>我的 AI 使用工作流 · 工具与习惯</h2></div>
       <p class="lead">七条经验，从工具到心法到授权。建议按原话讲，比包装成方法论更有说服力。</p>
       <div class="wf-grid">
 
@@ -209,23 +227,27 @@
           <div class="evi"><b>现场佐证：</b>本机 <code>Desktop\workbuddy</code> 下就是 11 个一级目录（泡泡龙 / 数据 / 音乐音效 / 工时 / 招聘 / 研发申报材料 / 实习生 / 提醒 / 腾讯文档 / 波克 / 杨总桌宠）——AI 成果展示里的四个分组，就是照这个目录结构归并出来的。</div>
         </div>
 
-        <div class="wf wide">
-          <div class="wh"><span class="no">03</span><h3>使用思想：先别预设自己得懂，四条配套动作</h3></div>
-          <div class="quote"><b>「我啥也不会，你最好啥都会；要是你也实在不会，那问问杨总吧。」</b>　不预设自己得先懂，先让工具去查、去跑、去试；真到了工具也搞不定的地方，就找人确认，别硬编。</div>
-          <div class="mind">
-            <div class="m"><div class="k">其一 · 全交给它，不会就找人</div><h4>我啥也不会，你最好啥都会</h4><p>数数平台的取数通道是让工具逆向出来的；游戏实况靠模拟器试玩截图确认。预算里没依据的两项，明确标成估算值交回给人核对，没让 AI 编。</p></div>
-            <div class="m"><div class="k">其二 · 对抗性审查</div><h4>自己检查自己</h4><p>工时表 1–9 月 5700+ 行，复核出 5 处漏填；47 人邀请模板做了 30+ 项逐行 diff。让 AI 报检查数字，别只说「已完成」。</p></div>
-            <div class="m"><div class="k">其三 · 人为验收</div><h4>继续磋磨，别一稿就收</h4><p>招聘海报改了四五版才定稿；品类趋势看板一天内四次重构；申报材料全文核查后删掉与实机不符的描述。第一版只是起点。</p></div>
-            <div class="m"><div class="k">其四 · 不好用就换</div><h4>换模型、换工具试试</h4><p>提醒系统从云函数改走 Windows 计划任务；临时沙箱链接失效后改走 GitHub Pages；发布通道不可用时换命令行推送。别跟一个工具死磕。</p></div>
-          </div>
-        </div>
+      </div>
+    </section>
 
+    <!-- 02 中：使用思想单独一页 -->
+    <section class="slide idea" data-chapter="02 我的工作流 · 使用思想" data-title="使用思想：四条配套动作">
+      <div class="s-head"><span class="s-num">02 / 中</span><h2>使用思想：我啥也不会，你最好啥都会</h2></div>
+      <p class="lead">不预设自己得先懂，先让工具去查、去跑、去试；真到了工具也搞不定的地方，就找人确认，别硬编。下面四条动作都是这句话的配套。</p>
+      <div class="wf wide">
+        <div class="quote"><b>「我啥也不会，你最好啥都会；要是你也实在不会，那问问杨总吧。」</b></div>
+        <div class="mind">
+          <div class="m"><div class="k">其一 · 全交给它，不会就找人</div><h4>我啥也不会，你最好啥都会</h4><p>数数平台的取数通道是让工具逆向出来的；游戏实况靠模拟器试玩截图确认。预算里没依据的两项，明确标成估算值交回给人核对，没让 AI 编。</p></div>
+          <div class="m"><div class="k">其二 · 对抗性审查</div><h4>自己检查自己</h4><p>工时表 1–9 月 5700+ 行，复核出 5 处漏填；47 人邀请模板做了 30+ 项逐行 diff。让 AI 报检查数字，别只说「已完成」。</p></div>
+          <div class="m"><div class="k">其三 · 人为验收</div><h4>继续磋磨，别一稿就收</h4><p>招聘海报改了四五版才定稿；品类趋势看板一天内四次重构；申报材料全文核查后删掉与实机不符的描述。第一版只是起点。</p></div>
+          <div class="m"><div class="k">其四 · 不好用就换</div><h4>换模型、换工具试试</h4><p>提醒系统从云函数改走 Windows 计划任务；临时沙箱链接失效后改走 GitHub Pages；发布通道不可用时换命令行推送。别跟一个工具死磕。</p></div>
+        </div>
       </div>
     </section>
 
     <!-- 02 下：表格 / 部署 / 授权 / 沉淀 -->
-    <section class="slide dense" data-chapter="02 我的工作流" data-title="我的 AI 使用工作流（下）">
-      <div class="s-head"><span class="s-num">02</span><h2>我的 AI 使用工作流 · 下</h2></div>
+    <section class="slide dense" data-chapter="02 我的工作流 · 下" data-title="我的 AI 使用工作流（下）">
+      <div class="s-head"><span class="s-num">02 / 下</span><h2>我的 AI 使用工作流 · 落地与收尾</h2></div>
       <p class="lead">从表格文档、部署上线，到授权范围与长期用法，这四条都是能直接照着做的。</p>
       <div class="wf-grid">
 
@@ -332,7 +354,7 @@
 <script>
 const slides = Array.from(document.querySelectorAll('.slide'));
 const N = slides.length;
-const pageLabels = ['01','02','02','03','04'];
+const pageLabels = ['01','02','02','02','03','04'];
 let cur = 0;
 const $ = id => document.getElementById(id);
 
