@@ -14,7 +14,7 @@
 | --- | --- |
 | `bf632f1` | 翻页前的滚动版最后一版：提示词模块新增抖音视频参考链接 |
 | `29c9614` | 首次改成 PPT 翻页版，17 页，并备份出 `scroll.html` |
-| `1d62f36` | 翻页版定为 5 页：01 / 02 上 / 02 下 / 03 / 04（当前线上） |
+| `1d62f36` 起 | 翻页版定为 5 页：01 / 02 上 / 02 下 / 03 / 04；后续迭代（加公司 logo、放宽布局）以 `git log --oneline -- demo/index.html` 为准 |
 
 核对结论：`bf632f1:demo/index.html` 与 `demo/scroll.html` **内容完全一致**，仅 CRLF / LF 行尾差异。两者均为 255 行，标题为 `AI 使用演示 · 我的工作流与成果`。
 
@@ -51,7 +51,7 @@ diff -q <(tr -d '\r' < /tmp/old_demo.html) <(tr -d '\r' < demo/scroll.html)
 
 ```bash
 git log --oneline -- demo/index.html                # 查看翻页版各次提交号
-git show 1d62f36:demo/index.html > demo/index.html  # 当前 5 页版
+git show 1d62f36:demo/index.html > demo/index.html  # 取某个 5 页版提交
 git add demo/index.html && git commit -m "切回翻页版" && git push origin main
 ```
 
