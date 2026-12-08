@@ -3,252 +3,430 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 使用演示 · 我的工作流与成果</title>
+<title>AI 使用演示 · 翻页版</title>
 <style>
   :root{
     --bg:#f4f6fa; --card:#fff; --ink:#161c2d; --ink2:#4a556e; --ink3:#8791a6;
     --line:#e5e9f1; --brand:#3d55c8; --brand2:#6b7ff0;
     --online:#12996b; --warn:#c2701c; --violet:#8a55c8;
-    --shadow:0 1px 2px rgba(20,30,60,.04),0 8px 28px rgba(20,30,60,.06);
+    --shadow:0 1px 2px rgba(20,30,60,.04),0 10px 32px rgba(20,30,60,.07);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html,body{height:100%;overflow:hidden}
   body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
   a{color:inherit;text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 26px}
-  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-  .topbar .wrap{display:flex;align-items:center;gap:22px;height:60px}
+  button{font-family:inherit}
+
+  .deck{height:100vh;display:flex;flex-direction:column}
+  /* header */
+  .hdr{flex:none;height:56px;background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 28px}
   .logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;white-space:nowrap}
   .logo .dot{width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,#3d55c8,#8a6cf0);flex:none}
-  .nav{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}
-  .nav::-webkit-scrollbar{display:none}
-  .nav a{font-size:13px;color:var(--ink2);white-space:nowrap}
-  .nav a:hover{color:var(--brand)}
-  .back{margin-left:auto;font-size:12.5px;color:var(--brand);white-space:nowrap;font-weight:600}
+  .chapter{font-size:12.5px;color:var(--brand);font-weight:600;background:#eef2fe;padding:4px 11px;border-radius:7px;white-space:nowrap}
+  .hdr .sp{flex:1}
+  .back{font-size:12.5px;color:var(--brand);font-weight:600;white-space:nowrap}
+  .kbd{font-size:11.5px;color:var(--ink3);white-space:nowrap}
 
-  main{padding:30px 0 40px}
-  section{padding-top:38px;scroll-margin-top:76px}
-  section:first-child{padding-top:0}
-  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
-  .sec-num{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:2px}
-  .sec-head h2{font-size:23px;font-weight:700;letter-spacing:-.4px}
-  .sec-desc{font-size:13.5px;color:var(--ink3);margin-bottom:20px;max-width:780px}
-
-  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-
-  /* workflow */
-  .wf{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:20px 24px;margin-bottom:14px}
-  .wf .wh{display:flex;align-items:baseline;gap:12px;margin-bottom:10px;flex-wrap:wrap}
-  .wf .wh .no{font-size:12px;font-weight:700;color:var(--violet);letter-spacing:1.5px}
-  .wf .wh h3{font-size:17px;font-weight:700}
-  .wf p{font-size:13.4px;color:var(--ink2);line-height:1.8}
-  .wf .quote{background:#f6f2fd;border-left:3px solid var(--violet);border-radius:0 8px 8px 0;padding:11px 15px;margin:11px 0;font-size:13.6px;color:#4a3a68;line-height:1.8}
-  .wf .quote b{color:var(--violet)}
-  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .chip2{font-size:12px;color:var(--ink2);background:#f4f6fa;border:1px solid #e9edf5;padding:5px 11px;border-radius:7px}
+  /* stage */
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:26px 42px;overflow-y:auto}
+  .slide{display:none;width:100%;max-width:1040px}
+  .slide.on{display:block;animation:in .28s ease both}
+  @keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .s-head{display:flex;align-items:baseline;gap:16px;margin-bottom:14px;flex-wrap:wrap}
+  .s-num{font-size:13px;font-weight:700;color:var(--brand);letter-spacing:2px;white-space:nowrap}
+  .s-head h2{font-size:clamp(25px,3.1vw,34px);font-weight:720;letter-spacing:-.6px;line-height:1.35}
+  .lead{font-size:18px;color:var(--ink2);line-height:1.85;margin-bottom:20px;max-width:940px}
+  .lead b{color:var(--ink);font-weight:650}
+  .box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 28px;box-shadow:var(--shadow)}
+  .box + .box{margin-top:14px}
+  .box p{font-size:17px;color:var(--ink2);line-height:1.85}
+  .box p b{color:var(--ink);font-weight:650}
+  .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .chip2{font-size:14px;color:var(--ink2);background:#f4f6fa;border:1px solid #e9edf5;padding:7px 14px;border-radius:8px}
   .chip2 b{color:var(--ink);font-weight:650}
-  .evi{margin-top:12px;font-size:12.7px;color:var(--ink2);background:#f7f9fe;border-radius:8px;padding:10px 13px;line-height:1.75}
+  .evi{margin-top:16px;font-size:15px;color:var(--ink2);background:#f7f9fe;border-radius:10px;padding:13px 16px;line-height:1.8}
   .evi b{color:var(--brand);font-weight:650}
-  .note{margin-top:12px;font-size:12.7px;color:#8a5a18;background:#fff7e9;border:1px solid #f6e2bd;border-radius:8px;padding:10px 13px;line-height:1.75}
+  .note{margin-top:14px;font-size:15px;color:#8a5a18;background:#fff7e9;border:1px solid #f6e2bd;border-radius:10px;padding:13px 16px;line-height:1.8}
   .note b{color:#a8690f}
-  .mind{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:4px}
-  .mind .m{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px 20px;box-shadow:var(--shadow)}
-  .mind .m .k{font-size:11.5px;font-weight:700;color:var(--violet);letter-spacing:1px}
-  .mind .m h4{font-size:15px;margin:8px 0 8px;line-height:1.5}
-  .mind .m p{font-size:12.7px;color:var(--ink2);line-height:1.75}
-
-  /* single entry link */
-  .entry{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);transition:.18s}
-  .entry:hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(20,30,60,.08),0 18px 44px rgba(20,30,60,.12)}
-  .entry-k{font-size:11px;font-weight:600;color:var(--online);letter-spacing:.5px}
-  .entry-t{font-size:19px;font-weight:700;margin:4px 0}
-  .entry-u{font-size:12.5px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all}
-  .entry-go{flex:none;font-size:13px;font-weight:600;color:var(--brand);background:#eef2fe;border-radius:8px;padding:9px 16px}
-  .ref{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:16px;background:#f7f9fe;border:1px dashed #c9d4ef;border-radius:12px;padding:14px 18px;transition:.18s}
-  .ref:hover{border-color:var(--brand2);background:#f2f5fe}
-  .ref-k{font-size:11px;font-weight:600;color:var(--brand);letter-spacing:.5px}
-  .ref-t{font-size:14px;font-weight:600;margin:3px 0}
-  .ref-u{font-size:12px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all}
-  .ref-go{flex:none;font-size:12.5px;font-weight:600;color:var(--brand);background:#fff;border:1px solid #dfe6fb;border-radius:8px;padding:7px 13px}
-  .links{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .lnk{font-size:12px;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;padding:5px 11px;border-radius:7px;transition:.18s}
-  .lnk:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .lnk{font-size:14px;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;padding:8px 14px;border-radius:8px;transition:.18s}
+  .lnk:hover{background:var(--brand);color:#fff}
   .lnk.ext:after{content:" ↗"}
 
-  /* prompts */
-  .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-  .prompt .ph{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-  .prompt .ph h3{font-size:14.5px;font-weight:680;flex:1}
-  .copy{font-size:12px;font-family:inherit;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;border-radius:7px;padding:5px 11px;cursor:pointer}
+  /* cover */
+  .cover{text-align:center;padding:10px 0}
+  .cover .eyebrow{font-size:13px;letter-spacing:3px;color:var(--brand);font-weight:650}
+  .cover h1{font-size:clamp(42px,6vw,72px);letter-spacing:-2px;line-height:1.2;margin:20px 0 18px;font-weight:760}
+  .cover .sub{font-size:20px;color:var(--ink2)}
+  .cover .rule{width:64px;height:3px;background:var(--brand2);border-radius:3px;margin:30px auto}
+  .cover .hint{font-size:14px;color:var(--ink3);line-height:2}
+
+  /* entry link */
+  .entry{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:30px 32px;box-shadow:var(--shadow);transition:.18s}
+  .entry:hover{transform:translateY(-2px)}
+  .entry-k{font-size:12.5px;font-weight:600;color:var(--online);letter-spacing:.6px}
+  .entry-t{font-size:28px;font-weight:720;margin:7px 0}
+  .entry-u{font-size:15px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all}
+  .entry-go{flex:none;font-size:15px;font-weight:600;color:var(--brand);background:#eef2fe;border-radius:9px;padding:12px 20px}
+  .ref{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#fff;border:1px dashed #c9d4ef;border-radius:14px;padding:24px 28px}
+  .ref-k{font-size:12.5px;font-weight:600;color:var(--brand);letter-spacing:.5px}
+  .ref-t{font-size:20px;font-weight:670;margin:6px 0}
+  .ref-u{font-size:14px;color:var(--ink3);font-family:ui-monospace,SFMono-Regular,Consolas,monospace;word-break:break-all}
+  .ref-go{flex:none;font-size:14px;font-weight:600;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;border-radius:9px;padding:10px 18px}
+
+  /* quote */
+  .quote{background:#f6f2fd;border-left:5px solid var(--violet);border-radius:0 14px 14px 0;padding:28px 32px;font-size:24px;line-height:1.85;color:#4a3a68}
+  .quote b{color:var(--violet)}
+  .quote-note{margin-top:18px;font-size:17px;color:var(--ink2);line-height:1.85}
+
+  /* four minds */
+  .mind{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .mind .m{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+  .mind .m .k{font-size:12px;font-weight:700;color:var(--violet);letter-spacing:1px}
+  .mind .m h4{font-size:19px;margin:8px 0 9px;line-height:1.45}
+  .mind .m p{font-size:14.5px;color:var(--ink2);line-height:1.75}
+
+  /* prompt */
+  .prompt{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+  .prompt .ph{display:flex;align-items:center;gap:12px;padding:18px 26px;border-bottom:1px solid var(--line)}
+  .prompt .ph h3{font-size:19px;font-weight:680;flex:1}
+  .copy{font-size:13.5px;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;border-radius:8px;padding:8px 16px;cursor:pointer}
   .copy:hover{background:var(--brand);color:#fff}
-  .prompt pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;font-size:12.6px;line-height:1.85;color:var(--ink2);padding:16px 18px;background:#fcfdff;margin:0}
+  .prompt pre{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Consolas,"Microsoft YaHei",monospace;font-size:17px;line-height:2;color:var(--ink2);padding:26px 28px;background:#fcfdff;margin:0}
+  .prompt-tip{margin-top:16px;font-size:15px;color:var(--ink3)}
 
   /* pitfalls */
-  .pit{list-style:none;counter-reset:pit;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-  .pit li{counter-increment:pit;display:flex;gap:14px;padding:14px 20px;border-top:1px solid #f0f2f7;font-size:13.2px;color:var(--ink2);line-height:1.7}
-  .pit li:first-child{border-top:0}
-  .pit li:before{content:counter(pit,decimal-leading-zero);flex:none;font-size:11.5px;font-weight:700;color:var(--warn);letter-spacing:1px;padding-top:2px}
+  .pit{list-style:none;counter-reset:pit}
+  .pit li{counter-increment:pit;display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink2);line-height:1.8}
+  .pit li:last-child{border-bottom:0}
+  .pit li:before{content:counter(pit,decimal-leading-zero);flex:none;font-size:14px;font-weight:700;color:var(--warn);letter-spacing:1px;padding-top:4px}
   .pit b{color:var(--ink);font-weight:650}
 
-  footer{border-top:1px solid var(--line);margin-top:48px;padding:24px 0 40px;font-size:12.5px;color:var(--ink3)}
-  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  /* controls */
+  .ctrl{flex:none;min-height:64px;background:rgba(255,255,255,.94);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 28px}
+  .navbtn{font-size:14px;font-weight:600;color:var(--brand);background:#eef2fe;border:1px solid #dfe6fb;border-radius:9px;padding:9px 18px;cursor:pointer;transition:.18s;white-space:nowrap}
+  .navbtn:hover:not(:disabled){background:var(--brand);color:#fff}
+  .navbtn:disabled{opacity:.35;cursor:default}
+  .navbtn.ghost{background:transparent;border-color:var(--line);color:var(--ink2);font-weight:500}
+  .navbtn.ghost:hover{background:#f4f6fa;color:var(--ink2)}
+  .prog{flex:1;height:6px;background:#e9edf6;border-radius:99px;overflow:hidden;min-width:60px}
+  .prog-bar{height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2));border-radius:99px;transition:width .25s}
+  .pg{font-size:13.5px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:600;cursor:pointer}
+  .pg:hover{color:var(--brand)}
+
+  /* toc */
+  .toc{position:fixed;inset:0;z-index:100;background:rgba(16,22,45,.55);display:none;align-items:center;justify-content:center;padding:24px}
+  .toc.on{display:flex}
+  .toc-panel{background:#fff;border-radius:18px;width:min(620px,100%);max-height:82vh;overflow-y:auto;padding:24px 26px;box-shadow:0 24px 70px rgba(10,16,40,.3)}
+  .toc-panel h3{font-size:18px;margin-bottom:14px}
+  .toc-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .toc-list button{text-align:left;font-size:13.5px;color:var(--ink2);background:#f7f9fe;border:1px solid var(--line);border-radius:8px;padding:9px 12px;cursor:pointer;line-height:1.5}
+  .toc-list button:hover{border-color:var(--brand2);color:var(--brand)}
+  .toc-list button.cur{background:var(--brand);border-color:var(--brand);color:#fff}
+  .toc-close{margin-top:16px;font-size:13px;color:var(--ink3)}
 
   @media(max-width:860px){
-    .wrap{padding:0 16px}
-    .grid2,.mind{grid-template-columns:1fr}
-    .entry,.ref{flex-direction:column;align-items:flex-start;gap:14px}
-    .nav{display:none}
+    .hdr{padding:0 14px;gap:10px}
+    .kbd{display:none}
+    .stage{padding:20px 18px}
+    .lead{font-size:16px}
+    .box{padding:18px 20px}
+    .box p,.pit li{font-size:15px}
+    .prompt pre{font-size:14.5px;padding:20px}
+    .mind{grid-template-columns:1fr}
+    .mind .m p{font-size:14px}
+    .quote{font-size:19px;padding:20px 22px}
+    .entry,.ref{flex-direction:column;align-items:flex-start;gap:16px}
+    .ctrl{padding:8px 12px;gap:8px}
+    .navbtn{padding:8px 12px;font-size:13px}
+    .toc-list{grid-template-columns:1fr}
   }
 </style>
 </head>
 <body>
+<div class="deck">
 
-<div class="topbar">
-  <div class="wrap">
+  <div class="hdr">
     <div class="logo"><span class="dot"></span> AI 使用演示</div>
-    <nav class="nav">
-      <a href="#s1">演示成果</a>
-      <a href="#s2">我的工作流</a>
-      <a href="#s3">提示词</a>
-      <a href="#s4">避坑</a>
-    </nav>
+    <span class="chapter" id="chapter">封面</span>
+    <span class="sp"></span>
+    <span class="kbd">← → / 空格 翻页 · M 目录 · F 全屏</span>
     <a class="back" href="../index.html">← 返回 AI 成果展示</a>
   </div>
-</div>
 
-<main class="wrap">
+  <div class="stage" id="stage">
 
-  <section id="s1">
-    <div class="sec-head"><span class="sec-num">01</span><h2>演示我的成果</h2></div>
-    <p class="sec-desc">开场直接打开 AI 成果展示，做过的东西都按用途集中在里面，每条都能点开。</p>
-    <a class="entry" href="https://fss520.github.io/ai-showcase/" target="_blank" rel="noopener">
-      <div>
-        <div class="entry-k">在线 · 全部成果</div>
-        <div class="entry-t">AI 成果展示</div>
-        <div class="entry-u">https://fss520.github.io/ai-showcase/</div>
+    <!-- 1 封面 -->
+    <section class="slide" data-chapter="封面" data-title="封面">
+      <div class="cover">
+        <div class="eyebrow">WORKSHOP DECK</div>
+        <h1>AI 使用演示</h1>
+        <p class="sub">我的工作流与成果 · 一页一件事，按讲解节奏翻</p>
+        <div class="rule"></div>
+        <p class="hint">← → 或空格翻页　·　M 打开目录跳页　·　F 全屏投屏<br>刷新会停在当前页，链接里带页码，可直接发给别人定位</p>
       </div>
-      <span class="entry-go">打开 ↗</span>
-    </a>
-  </section>
+    </section>
 
-  <section id="s2">
-    <div class="sec-head"><span class="sec-num">02</span><h2>我的 AI 使用工作流</h2></div>
-    <p class="sec-desc">七条经验，从工具到心法到授权。建议按原话讲，比包装成方法论更有说服力。</p>
+    <!-- 2 演示成果 -->
+    <section class="slide" data-chapter="01 演示成果" data-title="演示我的成果">
+      <div class="s-head"><span class="s-num">01</span><h2>演示我的成果</h2></div>
+      <p class="lead">开场直接打开 AI 成果展示，做过的东西都按用途集中在里面，每条都能点开。先让人看到成品，再讲怎么做。</p>
+      <a class="entry" href="https://fss520.github.io/ai-showcase/" target="_blank" rel="noopener">
+        <div>
+          <div class="entry-k">在线 · 全部成果</div>
+          <div class="entry-t">AI 成果展示</div>
+          <div class="entry-u">https://fss520.github.io/ai-showcase/</div>
+        </div>
+        <span class="entry-go">打开 ↗</span>
+      </a>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">01</span><h3>工具链：WorkBuddy + Hermes，可以接公司 API</h3></div>
-      <p>主力用 WorkBuddy 干活，Hermes 配合；需要内部数据时接公司 API。<b>不会接就一步步截图问豆包</b>——把报错和界面截图丢给另一个 AI，让它一步一步教，比自己查文档快得多。</p>
-      <div class="chips"><span class="chip2"><b>WorkBuddy</b> 主工作台</span><span class="chip2"><b>Hermes</b> 配合</span><span class="chip2"><b>公司 API</b> 内部数据</span><span class="chip2"><b>豆包</b> 截图问答学配置</span></div>
+    <!-- 3 工具链 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="01 工具链">
+      <div class="s-head"><span class="s-num">02 / 01</span><h2>工具链：WorkBuddy + Hermes，可以接公司 API</h2></div>
+      <div class="box">
+        <p>主力用 WorkBuddy 干活，Hermes 配合；需要内部数据时接公司 API。<b>不会接就一步步截图问豆包</b>——把报错和界面截图丢给另一个 AI，让它一步一步教，比自己查文档快得多。</p>
+        <div class="chips"><span class="chip2"><b>WorkBuddy</b> 主工作台</span><span class="chip2"><b>Hermes</b> 配合</span><span class="chip2"><b>公司 API</b> 内部数据</span><span class="chip2"><b>豆包</b> 截图问答学配置</span></div>
+      </div>
       <div class="note"><b>安全一句：</b>API 密钥放配置或环境变量，不要贴在对话框里；对话有记录，公开页面更要脱敏。</div>
-    </div>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">02</span><h3>习惯：单独建文件夹，任务按类分文件夹</h3></div>
-      <p>每个任务开一个独立目录，素材、脚本、中间产物、交付物都放里面。好处是上下文干净、能复用、出问题能回溯，也方便整包发给别人。</p>
+    <!-- 4 文件夹习惯 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="02 一任务一文件夹">
+      <div class="s-head"><span class="s-num">02 / 02</span><h2>习惯：单独建文件夹，任务按类分文件夹</h2></div>
+      <div class="box"><p>每个任务开一个独立目录，素材、脚本、中间产物、交付物都放里面。好处是上下文干净、能复用、出问题能回溯，也方便整包发给别人。</p></div>
       <div class="evi"><b>现场佐证：</b>本机 <code>Desktop\workbuddy</code> 下就是 11 个一级目录（泡泡龙 / 数据 / 音乐音效 / 工时 / 招聘 / 研发申报材料 / 实习生 / 提醒 / 腾讯文档 / 波克 / 杨总桌宠）——AI 成果展示里的四个分组，就是照这个目录结构归并出来的。</div>
-    </div>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">03</span><h3>使用思想：四条</h3></div>
-      <div class="quote"><b>第一，</b>「我啥也不会，你最好啥都会；要是你也实在不会，那问问杨总吧。」——不预设自己得先懂，先让工具去查、去跑、去试；真到了工具也搞不定的地方，就找人确认，别硬编。</div>
+    <!-- 5 使用思想 原话 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="03 使用思想 · 原话">
+      <div class="s-head"><span class="s-num">02 / 03</span><h2>使用思想：先别预设自己得懂</h2></div>
+      <div class="quote"><b>「我啥也不会，你最好啥都会；要是你也实在不会，那问问杨总吧。」</b></div>
+      <p class="quote-note">不预设自己得先懂，先让工具去查、去跑、去试；真到了工具也搞不定的地方，就找人确认，别硬编。后面三条都是这句话的配套动作。</p>
+    </section>
+
+    <!-- 6 四条心法 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="03 使用思想 · 四条">
+      <div class="s-head"><span class="s-num">02 / 03</span><h2>配套的四条动作</h2></div>
       <div class="mind">
-        <div class="m"><div class="k">其一 · 全交给它，不会就找人</div><h4>我啥也不会，你最好啥都会</h4><p>真实案例：数数平台的取数通道是让工具逆向出来的；游戏实况靠模拟器试玩截图确认。预算里没依据的两项，则明确标成估算值交回给人核对，没让 AI 编。</p></div>
-        <div class="m"><div class="k">其二 · 对抗性审查</div><h4>自己检查自己</h4><p>真实案例：工时表 1–9 月 5700+ 行，复核出 5 处漏填；47 人邀请模板做了 30+ 项逐行 diff。让 AI 报检查数字，别只说「已完成」。</p></div>
-        <div class="m"><div class="k">其三 · 人为验收</div><h4>继续磋磨，别一稿就收</h4><p>真实案例：招聘海报改了四五版才定稿；品类趋势看板一天内四次重构；申报材料全文核查后删掉与实机不符的描述。第一版只是起点。</p></div>
-        <div class="m"><div class="k">其四 · 不好用就换</div><h4>换模型、换工具试试</h4><p>真实案例：提醒系统从云函数改走 Windows 计划任务；临时沙箱链接失效后改走 GitHub Pages；发布通道不可用时换命令行推送。别跟一个工具死磕。</p></div>
+        <div class="m"><div class="k">其一 · 全交给它，不会就找人</div><h4>我啥也不会，你最好啥都会</h4><p>数数平台的取数通道是让工具逆向出来的；游戏实况靠模拟器试玩截图确认。预算里没依据的两项，则明确标成估算值交回给人核对，没让 AI 编。</p></div>
+        <div class="m"><div class="k">其二 · 对抗性审查</div><h4>自己检查自己</h4><p>工时表 1–9 月 5700+ 行，复核出 5 处漏填；47 人邀请模板做了 30+ 项逐行 diff。让 AI 报检查数字，别只说「已完成」。</p></div>
+        <div class="m"><div class="k">其三 · 人为验收</div><h4>继续磋磨，别一稿就收</h4><p>招聘海报改了四五版才定稿；品类趋势看板一天内四次重构；申报材料全文核查后删掉与实机不符的描述。第一版只是起点。</p></div>
+        <div class="m"><div class="k">其四 · 不好用就换</div><h4>换模型、换工具试试</h4><p>提醒系统从云函数改走 Windows 计划任务；临时沙箱链接失效后改走 GitHub Pages；发布通道不可用时换命令行推送。别跟一个工具死磕。</p></div>
       </div>
-    </div>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">04</span><h3>表格 / 文档类工作：本地、线上都能联动</h3></div>
-      <p>不是只能处理本地文件，在线表格和本地 Excel / Word 可以互相拉通：从在线表取数写进本地模板，本地生成的文档再整理成在线页。</p>
+    <!-- 7 表格文档联动 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="04 本地线上联动">
+      <div class="s-head"><span class="s-num">02 / 04</span><h2>表格 / 文档类工作：本地、线上都能联动</h2></div>
+      <div class="box"><p>不是只能处理本地文件，在线表格和本地 Excel / Word 可以互相拉通：从在线表取数写进本地模板，本地生成的文档再整理成在线页。</p></div>
       <div class="evi"><b>真实案例：</b>腾讯文档在线表「报名问卷办公室公用」（47 人）→ 本地邀请模板 CSV，并做逐行 diff 核对；本地 Excel 工时表与立项代码映射 → Word 申报材料；一份团队整理 docx → 在线网页。</div>
       <div class="links"><a class="lnk ext" href="https://fss520.github.io/ai-showcase/showcase/data-viz.html" target="_blank" rel="noopener">数据报表可视化</a><a class="lnk ext" href="https://fss520.github.io/ai-showcase/showcase/roster-check.html" target="_blank" rel="noopener">一致性核对报告</a><a class="lnk ext" href="https://fss520.github.io/game-reviews/boke/" target="_blank" rel="noopener">文档转在线页</a></div>
-    </div>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">05</span><h3>部署上线：推荐 GitHub，注册一个自己的账号</h3></div>
-      <p>静态网页用 GitHub Pages 免费发，注册自己的账号、建仓库、开启 Pages，就能拿到任何设备都能打开的链接。让 AI 代做这一步完全没问题，重点是<b>用「已登录的授权状态」，而不是把密码贴进对话</b>。</p>
+    <!-- 8 部署上线 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="05 部署上线">
+      <div class="s-head"><span class="s-num">02 / 05</span><h2>部署上线：推荐 GitHub，注册一个自己的账号</h2></div>
+      <div class="box"><p>静态网页用 GitHub Pages 免费发，注册自己的账号、建仓库、开启 Pages，就能拿到任何设备都能打开的链接。让 AI 代做这一步完全没问题，重点是<b>用「已登录的授权状态」，而不是把密码贴进对话</b>。</p></div>
       <div class="evi"><b>本机实际做法：</b>系统凭据里存着 GitHub 登录态，AI 全程没见过密码，照样能建仓库、推送、开 Pages、验证链接。效果一样，但凭据不落到对话记录里。</div>
       <div class="note"><b>讲师提醒：</b>授权给工具 ≠ 把账号密码交给 AI。密码、公司 API 密钥不要贴进对话框；公开发布前检查页面里有没有本机路径、内部日志和个人联系方式。</div>
-    </div>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">06</span><h3>授权权限范围：自己琢磨，按需授权</h3></div>
-      <p>不用一上来全放开。按当前任务给最小够用的权限：这次只需要发静态页，就只给仓库和 Pages；要读在线表格，就只授权那一张表。做完回头看看有没有多给的，顺手收回来。</p>
-      <div class="chips"><span class="chip2"><b>按任务</b> 而不是按人</span><span class="chip2"><b>最小够用</b> 先窄后宽</span><span class="chip2"><b>做完回收</b> 定期看一眼</span></div>
-    </div>
+    <!-- 9 授权范围 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="06 按需授权">
+      <div class="s-head"><span class="s-num">02 / 06</span><h2>授权权限范围：自己琢磨，按需授权</h2></div>
+      <div class="box"><p>不用一上来全放开。按当前任务给最小够用的权限：这次只需要发静态页，就只给仓库和 Pages；要读在线表格，就只授权那一张表。做完回头看看有没有多给的，顺手收回来。</p>
+        <div class="chips"><span class="chip2"><b>按任务</b> 而不是按人</span><span class="chip2"><b>最小够用</b> 先窄后宽</span><span class="chip2"><b>做完回收</b> 定期看一眼</span></div>
+      </div>
+    </section>
 
-    <div class="wf">
-      <div class="wh"><span class="no">07</span><h3>越用越会用，越用越好用；遇到瓶颈了找杨总</h3></div>
-      <p>用久了会把重复的做法沉淀下来：规则写成技能包（工时填报、音效检索各一个），每天要跑的变成定时任务（每日简报、趋势采集、在职提醒），后来就不用人盯了。真卡住了别自己耗，找杨总聊一次通常比闷头试半天快。</p>
+    <!-- 10 越用越会用 -->
+    <section class="slide" data-chapter="02 我的工作流" data-title="07 越用越会用">
+      <div class="s-head"><span class="s-num">02 / 07</span><h2>越用越会用，越用越好用；遇到瓶颈了找杨总</h2></div>
+      <div class="box"><p>用久了会把重复的做法沉淀下来：规则写成技能包（工时填报、音效检索各一个），每天要跑的变成定时任务（每日简报、趋势采集、在职提醒），后来就不用人盯了。真卡住了别自己耗，找杨总聊一次通常比闷头试半天快。</p></div>
       <div class="evi"><b>收尾话术：</b>「前两周最难受，第三周开始你会发现自己不是在'用工具'，是在'派活'。」</div>
-    </div>
-  </section>
+    </section>
 
-  <section id="s3">
-    <div class="sec-head"><span class="sec-num">03</span><h2>可直接抄走的四段提示词</h2></div>
-    <p class="sec-desc">把工作流变成第一句话就能用的东西。点右上角复制，回去把方括号内容换成自己的。</p>
-    <div class="grid2">
-      <div class="prompt"><div class="ph"><h3>① 写策划 / 申报文档</h3><button class="copy">复制</button></div>
+    <!-- 11 提示词 ① -->
+    <section class="slide" data-chapter="03 提示词模板" data-title="① 写策划 / 申报文档">
+      <div class="s-head"><span class="s-num">03 / ①</span><h2>写策划 / 申报文档</h2></div>
+      <div class="prompt"><div class="ph"><h3>可直接抄走 · 点右上复制</h3><button class="copy">复制</button></div>
 <pre>这是参考模板和项目素材，按模板结构生成 [文档类型]。
 先复述你理解的章节结构，等我确认再写正文。
 不确定的数据标【待确认】，不要编；引用素材里的原话。
 生成后逐条核查：文字描述与配图 / 实机截图是否一致，
 把对不上的地方列出来给我，不要自己悄悄改。</pre></div>
-      <div class="prompt"><div class="ph"><h3>② 批量做表格 / 改口径</h3><button class="copy">复制</button></div>
+      <p class="prompt-tip">讲解要点：先复述结构再动手，比直接生成正文稳得多。</p>
+    </section>
+
+    <!-- 12 提示词 ② -->
+    <section class="slide" data-chapter="03 提示词模板" data-title="② 批量做表格 / 改口径">
+      <div class="s-head"><span class="s-num">03 / ②</span><h2>批量做表格 / 改口径</h2></div>
+      <div class="prompt"><div class="ph"><h3>可直接抄走 · 点右上复制</h3><button class="copy">复制</button></div>
 <pre>先把你对这几列口径的理解复述一遍，等我确认再动手。
 按模板批量填 [时间范围]，保留原有公式、数据验证和条件格式。
 做完后做一次对抗性复核，逐项列出：
 漏填 / 多填、公式损坏、筛选范围没同步、合计对不上。
 不要只说「已完成」，把检查数字报给我。</pre></div>
-      <div class="prompt"><div class="ph"><h3>③ 表格转看板</h3><button class="copy">复制</button></div>
+      <p class="prompt-tip">讲解要点：让 AI 报检查数字，别只说「已完成」——这是企划部最用得上的一句。</p>
+    </section>
+
+    <!-- 13 提示词 ③ -->
+    <section class="slide" data-chapter="03 提示词模板" data-title="③ 表格转看板">
+      <div class="s-head"><span class="s-num">03 / ③</span><h2>表格转看板</h2></div>
+      <div class="prompt"><div class="ph"><h3>可直接抄走 · 点右上复制</h3><button class="copy">复制</button></div>
 <pre>把这张表做成网页看板，按 [维度] 一行，保留原始数值。
 每列标注口径和数据时间，页面写明更新时间。
 不要写涨跌结论、归因或外推；没有的数据留空并注明「未取到」。
 图片和子页面都放进同一个文件夹，只用相对路径。</pre></div>
-      <div class="prompt"><div class="ph"><h3>④ 部署上线</h3><button class="copy">复制</button></div>
+      <p class="prompt-tip">讲解要点：口径标注比配色重要；没有的数据留空，不许外推。</p>
+    </section>
+
+    <!-- 14 提示词 ④ -->
+    <section class="slide" data-chapter="03 提示词模板" data-title="④ 部署上线">
+      <div class="s-head"><span class="s-num">03 / ④</span><h2>部署上线</h2></div>
+      <div class="prompt"><div class="ph"><h3>可直接抄走 · 点右上复制</h3><button class="copy">复制</button></div>
 <pre>把这个文件夹部署上线，用 GitHub Pages，仓库名 [名称]，公开发布。
 推送前确认没有把账号密钥、内部日志或未脱敏数据带进去。
 推完开启 Pages，给我在线链接，并逐个验证主页和子页面都能打开。</pre></div>
-    </div>
-    <a class="ref" href="https://v.douyin.com/pyegleCqmL0/" target="_blank" rel="noopener">
-      <div>
-        <div class="ref-k">延伸参考 · 抖音短视频</div>
-        <div class="ref-t">飞飞AI奇思妙想《终于掌握神级 ai 提示词了》</div>
-        <div class="ref-u">https://v.douyin.com/pyegleCqmL0/</div>
-      </div>
-      <span class="ref-go">打开 ↗</span>
-    </a>
-  </section>
+      <p class="prompt-tip">讲解要点：最后一句「逐个验证」别省，链接发出去之前自己先点一遍。</p>
+    </section>
 
-  <section id="s4">
-    <div class="sec-head"><span class="sec-num">04</span><h2>避坑清单（都是真踩过的）</h2></div>
-    <p class="sec-desc">这一页比技巧更重要，决定了他们敢不敢把 AI 的结果交出去。</p>
-    <ul class="pit">
-      <li><b>口径必须先确认。</b>工时表同一个项目占比从固定 50% 改成 38%~52% 区间，重算 5700+ 行；数数看板「新增设备」按天去重和按 cohort 统计会差好几个数。不先问清楚，做越快错越多。</li>
-      <li><b>数字不许编。</b>申报材料里预算的两项没有依据，就明确标成估算值交回给人核对；趋势报告宁可留空写「未取到」，也不画外推虚线、不写涨跌结论。</li>
-      <li><b>生成完必须复核。</b>工时表对抗性复核找出 5 处漏填；47 人模板做了 30+ 项逐行 diff，还留下 BOM、枚举字段两条风险记录。</li>
-      <li><b>图文要对齐。</b>申报材料全文核查时删掉了与实机不符的「建筑区域」「试炼塔」描述，并补了与截图一致的配图。</li>
-      <li><b>链接会过期。</b>早先 6 个临时沙箱域名的在线看板现在全部 403。要给同事看的页面用长期地址，发布后定期点一遍。</li>
-      <li><b>凭据不进对话。</b>密码、公司 API 密钥放配置或环境变量；授权给工具用登录态即可。公开发布前检查页面里有没有本机路径、内部日志和个人手机号 / 邮箱。</li>
-    </ul>
-  </section>
+    <!-- 15 抖音参考 -->
+    <section class="slide" data-chapter="03 提示词模板" data-title="延伸参考 · 抖音">
+      <div class="s-head"><span class="s-num">03</span><h2>延伸参考：提示词视频</h2></div>
+      <p class="lead">讲完四段模板，可以放这条短视频换个节奏，再进入避坑清单。</p>
+      <a class="ref" href="https://v.douyin.com/pyegleCqmL0/" target="_blank" rel="noopener">
+        <div>
+          <div class="ref-k">抖音短视频</div>
+          <div class="ref-t">飞飞AI奇思妙想《终于掌握神级 ai 提示词了》</div>
+          <div class="ref-u">https://v.douyin.com/pyegleCqmL0/</div>
+        </div>
+        <span class="ref-go">打开 ↗</span>
+      </a>
+    </section>
 
-</main>
+    <!-- 16 避坑 上 -->
+    <section class="slide" data-chapter="04 避坑清单" data-title="避坑 1–3">
+      <div class="s-head"><span class="s-num">04 / 1–3</span><h2>避坑清单 · 都是真踩过的（上）</h2></div>
+      <p class="lead">这一页比技巧更重要，决定了他们敢不敢把 AI 的结果交出去。</p>
+      <ul class="pit">
+        <li><b>口径必须先确认。</b>工时表同一个项目占比从固定 50% 改成 38%~52% 区间，重算 5700+ 行；数数看板「新增设备」按天去重和按 cohort 统计会差好几个数。不先问清楚，做越快错越多。</li>
+        <li><b>数字不许编。</b>申报材料里预算的两项没有依据，就明确标成估算值交回给人核对；趋势报告宁可留空写「未取到」，也不画外推虚线、不写涨跌结论。</li>
+        <li><b>生成完必须复核。</b>工时表对抗性复核找出 5 处漏填；47 人模板做了 30+ 项逐行 diff，还留下 BOM、枚举字段两条风险记录。</li>
+      </ul>
+    </section>
 
-<footer><div class="wrap"><span>AI 使用演示 · 工作流与案例均来自真实使用记录</span><span>整理于 2026-12-04</span></div></footer>
+    <!-- 17 避坑 下 -->
+    <section class="slide" data-chapter="04 避坑清单" data-title="避坑 4–6">
+      <div class="s-head"><span class="s-num">04 / 4–6</span><h2>避坑清单 · 都是真踩过的（下）</h2></div>
+      <ul class="pit" style="margin-top:10px">
+        <li><b>图文要对齐。</b>申报材料全文核查时删掉了与实机不符的「建筑区域」「试炼塔」描述，并补了与截图一致的配图。</li>
+        <li><b>链接会过期。</b>早先 6 个临时沙箱域名的在线看板现在全部 403。要给同事看的页面用长期地址，发布后定期点一遍。</li>
+        <li><b>凭据不进对话。</b>密码、公司 API 密钥放配置或环境变量；授权给工具用登录态即可。公开发布前检查页面里有没有本机路径、内部日志和个人手机号 / 邮箱。</li>
+      </ul>
+    </section>
+
+  </div>
+
+  <div class="ctrl">
+    <button class="navbtn" id="prev">← 上一页</button>
+    <button class="navbtn ghost" id="tocBtn">目录</button>
+    <div class="prog"><div class="prog-bar" id="bar"></div></div>
+    <span class="pg" id="pg" title="点开目录">01 / 17</span>
+    <button class="navbtn" id="next">下一页 →</button>
+    <button class="navbtn ghost" id="full">全屏</button>
+  </div>
+</div>
+
+<div class="toc" id="toc">
+  <div class="toc-panel">
+    <h3>目录 · 点任意一页直接跳</h3>
+    <div class="toc-list" id="tocList"></div>
+    <div class="toc-close">按 M 或 Esc 关闭</div>
+  </div>
+</div>
 
 <script>
+const slides = Array.from(document.querySelectorAll('.slide'));
+const N = slides.length;
+let cur = 0;
+const $ = id => document.getElementById(id);
+
+function go(n){
+  cur = Math.max(0, Math.min(N-1, n));
+  slides.forEach((s,i)=>s.classList.toggle('on', i===cur));
+  $('chapter').textContent = slides[cur].dataset.chapter || '';
+  $('pg').textContent = String(cur+1).padStart(2,'0') + ' / ' + String(N).padStart(2,'0');
+  $('bar').style.width = ((cur+1)/N*100) + '%';
+  $('prev').disabled = cur===0;
+  $('next').disabled = cur===N-1;
+  document.querySelectorAll('#tocList button').forEach((b,i)=>b.classList.toggle('cur', i===cur));
+  history.replaceState(null,'','#p'+(cur+1));
+  $('stage').scrollTop = 0;
+}
+const next = () => go(cur+1);
+const prev = () => go(cur-1);
+
+$('prev').addEventListener('click', prev);
+$('next').addEventListener('click', next);
+$('pg').addEventListener('click', ()=>toggleToc(true));
+$('tocBtn').addEventListener('click', ()=>toggleToc());
+
+function toggleToc(force){
+  const el = $('toc');
+  const on = force===undefined ? !el.classList.contains('on') : force;
+  el.classList.toggle('on', on);
+}
+$('toc').addEventListener('click', e=>{ if(e.target.id==='toc') toggleToc(false); });
+$('tocList').innerHTML = slides.map((s,i)=>
+  '<button data-i="'+i+'">'+String(i+1).padStart(2,'0')+' · '+s.dataset.title+'</button>'
+).join('');
+$('tocList').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  go(parseInt(b.dataset.i,10)); toggleToc(false);
+});
+
+function toggleFull(){
+  if(!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(()=>{});
+  else document.exitFullscreen?.();
+}
+$('full').addEventListener('click', toggleFull);
+
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){ toggleToc(false); return; }
+  if(e.key==='m' || e.key==='M'){ toggleToc(); return; }
+  if(e.key==='f' || e.key==='F'){ toggleFull(); return; }
+  if($('toc').classList.contains('on')) return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){ e.preventDefault(); next(); }
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){ e.preventDefault(); prev(); }
+  else if(e.key==='Home'){ e.preventDefault(); go(0); }
+  else if(e.key==='End'){ e.preventDefault(); go(N-1); }
+});
+
+let sx = null;
+$('stage').addEventListener('touchstart', e=>{ sx = e.changedTouches[0].clientX; }, {passive:true});
+$('stage').addEventListener('touchend', e=>{
+  if(sx===null) return;
+  const d = e.changedTouches[0].clientX - sx; sx = null;
+  if(Math.abs(d) > 55) d<0 ? next() : prev();
+}, {passive:true});
+
 document.querySelectorAll('.copy').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const txt=btn.closest('.prompt').querySelector('pre').textContent.trim();
+  btn.addEventListener('click', ()=>{
+    const txt = btn.closest('.prompt').querySelector('pre').textContent.trim();
     navigator.clipboard.writeText(txt).then(()=>{
       btn.textContent='已复制 ✓';
       setTimeout(()=>btn.textContent='复制',1500);
-    }).catch(()=>{btn.textContent='请手动选中复制';});
+    }).catch(()=>{ btn.textContent='请手动选中复制'; });
   });
+});
+
+const m = location.hash.match(/^#p(\d+)$/);
+go(m ? parseInt(m[1],10)-1 : 0);
+window.addEventListener('hashchange', ()=>{
+  const h = location.hash.match(/^#p(\d+)$/);
+  if(h) go(parseInt(h[1],10)-1);
 });
 </script>
 </body>
