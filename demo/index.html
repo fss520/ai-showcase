@@ -35,11 +35,9 @@
   @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .brandmark{position:fixed;right:28px;bottom:74px;width:150px;opacity:.07;pointer-events:none;z-index:0}
   .brandmark img{display:block;width:100%}
-  .s-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+  .s-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;flex-wrap:wrap}
   .s-num{font-size:12px;font-weight:700;color:var(--brand);letter-spacing:2px;white-space:nowrap}
   .s-head h2{font-size:clamp(22px,2.6vw,30px);font-weight:720;letter-spacing:-.5px;line-height:1.25}
-  .lead{font-size:14px;color:var(--ink2);line-height:1.65;margin-bottom:12px;max-width:1100px}
-  .lead b{color:var(--ink);font-weight:650}
 
   /* 01 成果入口 */
   .entry{display:flex;align-items:center;justify-content:space-between;gap:24px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:16px;padding:32px 36px;box-shadow:var(--shadow);transition:.18s}
@@ -203,7 +201,6 @@
     <!-- 01 演示我的成果 -->
     <section class="slide" data-chapter="01 演示成果" data-title="演示我的成果">
       <div class="s-head"><span class="s-num">01</span><h2>演示我的成果</h2></div>
-      <p class="lead">开场直接打开 AI 成果展示，做过的东西都按用途集中在里面，每条都能点开。先让人看到成品，再讲怎么做。</p>
       <a class="entry" href="https://fss520.github.io/ai-showcase/" target="_blank" rel="noopener">
         <div>
           <div class="entry-k">在线 · 全部成果</div>
@@ -217,7 +214,6 @@
     <!-- 02 上：工具 / 习惯 -->
     <section class="slide pair" data-chapter="02 我的工作流 · 工具与习惯" data-title="我的 AI 使用工作流 · 工具与习惯">
       <div class="s-head"><span class="s-num">02 / 1</span><h2>我的 AI 使用工作流 · 工具与习惯</h2></div>
-      <p class="lead">七条经验，从工具到心法到授权。建议按原话讲，比包装成方法论更有说服力。</p>
       <div class="wf-grid">
 
         <div class="wf">
@@ -239,7 +235,6 @@
     <!-- 02 中：使用思想单独一页 -->
     <section class="slide idea" data-chapter="02 我的工作流 · 使用思想" data-title="使用思想：四条配套动作">
       <div class="s-head"><span class="s-num">02 / 2</span><h2>使用思想：我啥也不会，你最好啥都会</h2></div>
-      <p class="lead">不预设自己得先懂，先让工具去查、去跑、去试；真到了工具也搞不定的地方，就找人确认，别硬编。下面四条动作都是这句话的配套。</p>
       <div class="wf wide">
         <div class="quote"><b>「我啥也不会，你最好啥都会；要是你也实在不会，那问问杨总吧。」</b></div>
         <div class="mind">
@@ -254,7 +249,6 @@
     <!-- 02 · 3：表格 / 部署 -->
     <section class="slide pair" data-chapter="02 我的工作流 · 落地与上线" data-title="我的 AI 使用工作流 · 落地与上线">
       <div class="s-head"><span class="s-num">02 / 3</span><h2>我的 AI 使用工作流 · 落地与上线</h2></div>
-      <p class="lead">表格文档和部署上线这两条，都是能直接照着做的。</p>
       <div class="wf-grid">
 
         <div class="wf">
@@ -277,7 +271,6 @@
     <!-- 02 · 4：授权 / 长期使用（单独一页） -->
     <section class="slide pair" data-chapter="02 我的工作流 · 授权与长期" data-title="授权范围与越用越会用">
       <div class="s-head"><span class="s-num">02 / 4</span><h2>我的 AI 使用工作流 · 授权与长期</h2></div>
-      <p class="lead">权限按需给、做完回收；用久了把重复做法沉淀下来，遇到瓶颈就找人。</p>
       <div class="wf-grid">
 
         <div class="wf">
@@ -298,7 +291,6 @@
     <!-- 03 可直接抄走的四段提示词 -->
     <section class="slide" data-chapter="03 提示词模板" data-title="可直接抄走的四段提示词">
       <div class="s-head"><span class="s-num">03</span><h2>可直接抄走的四段提示词</h2></div>
-      <p class="lead">把工作流变成第一句话就能用的东西。点右上角复制，回去把方括号内容换成自己的。</p>
       <div class="p-grid">
         <div class="prompt"><div class="ph"><h3>① 写策划 / 申报文档</h3><button class="copy">复制</button></div>
 <pre>这是参考模板和项目素材，按模板结构生成 [文档类型]。
@@ -335,7 +327,6 @@
     <!-- 04 避坑清单 -->
     <section class="slide" data-chapter="04 避坑清单" data-title="避坑清单">
       <div class="s-head"><span class="s-num">04</span><h2>避坑清单（都是真踩过的）</h2></div>
-      <p class="lead">这一页比技巧更重要，决定了他们敢不敢把 AI 的结果交出去。</p>
       <ul class="pit">
         <li><b>口径必须先确认。</b>工时表同一个项目占比从固定 50% 改成 38%~52% 区间，重算 5700+ 行；数数看板「新增设备」按天去重和按 cohort 统计会差好几个数。不先问清楚，做越快错越多。</li>
         <li><b>数字不许编。</b>申报材料里预算的两项没有依据，就明确标成估算值交回给人核对；趋势报告宁可留空写「未取到」，也不画外推虚线、不写涨跌结论。</li>
